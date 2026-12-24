@@ -10,7 +10,7 @@ To prepare a Chromebook development environment for creating applications using 
 Debian Bookworm includes GTK 4 packages in its stable repositories. Open the terminal and execute the following command:
 
 ```bash
-sudo apt -t sid install \
+sudo apt install \
 python3-full \
 python3-dev \
 python3-gi \
@@ -53,7 +53,7 @@ deb https://deb.debian.org/debian-security/ bullseye-security main
 deb http://http.us.debian.org/debian sid main non-free contrib
 ```
 
-**Warning**: Do not run `sudo apt update` or `sudo apt upgrade`\!
+**Warning**: Do not run `sudo apt update` or `sudo apt upgrade`!
 
 Next, create or edit the `preferences` file. If this configuration is not done, the system will attempt to update all packages, potentially leading to broken packages. In the terminal, execute:
 
@@ -155,13 +155,13 @@ This sets up an isolated environment for development.
 
 ## Testing
 
-The simplest way to test communication between Python and GTK is by running the following command in the terminal:
+The simplest way to test communication between Python and the GTK and libadwaita libraries is by running the following command in the terminal:
 
 ```bash
-python3 -c "import gi"
+python3 -c "import gi; gi.require_version('Gtk', '4.0'); gi.require_version('Adw', '1'); from gi.repository import Gtk, Adw"
 ```
 
-**Note**: This command must be executed with the virtual environment active\! If no errors are returned, the Python and GTK environment setup on your Chromebook is correct.
+**Note**: This command must be executed with the virtual environment active! If no errors are returned, the Python and GTK environment setup on your Chromebook is correct.
 
 ## Example Code
 
@@ -178,15 +178,13 @@ gi.require_version(namespace='Adw', version='1')
 
 from gi.repository import Adw, Gio, Gtk
 
-Adw.init()
-
 
 class ExampleWindow(Gtk.ApplicationWindow):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
 
-        self.set_title(title='Python - PyGObjet - GTK:')
+        self.set_title(title='Python - PyGObject - GTK')
         self.set_default_size(width=int(1366 / 2), height=int(768 / 2))
         self.set_size_request(width=int(1366 / 2), height=int(768 / 2))
 
@@ -194,7 +192,7 @@ class ExampleWindow(Gtk.ApplicationWindow):
         self.set_titlebar(titlebar=headerbar)
 
         menu_button_model = Gio.Menu()
-        menu_button_model.append('Preferências', 'app.preferences')
+        menu_button_model.append('Preferences', 'app.preferences')
 
         menu_button = Gtk.MenuButton.new()
         menu_button.set_icon_name(icon_name='open-menu-symbolic')
@@ -209,7 +207,7 @@ class ExampleApplication(Adw.Application):
 
     def __init__(self):
         super().__init__(application_id='br.com.justcode.Example',
-                         flags=Gio.ApplicationFlags.FLAGS_NONE)
+                         flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
 
         self.create_action('quit', self.exit_app, ['<primary>q'])
         self.create_action('preferences', self.on_preferences_action)
@@ -221,13 +219,13 @@ class ExampleApplication(Adw.Application):
         win.present()
 
     def do_startup(self):
-        Gtk.Application.do_startup(self)
+        super().do_startup()
 
     def do_shutdown(self):
-        Gtk.Application.do_shutdown(self)
+        super().do_shutdown()
 
     def on_preferences_action(self, action, param):
-        print('Ação app.preferences foi ativa.')
+        print('Action app.preferences was activated.')
 
     def exit_app(self, action, param):
         self.quit()

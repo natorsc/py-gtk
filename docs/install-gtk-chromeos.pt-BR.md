@@ -17,7 +17,7 @@ A distribuição Linux Debian Bookworm possui os pacotes do GTK 4 nos seus repos
 Abra o terminal e digite o seguinte comando:
 
 ```bash
-sudo apt -t sid install \
+sudo apt install \
 python3-full \
 python3-dev \
 python3-gi \
@@ -39,7 +39,7 @@ Nessas versões do Debian os pacotes do GTK 4 não estão disponíveis nos repos
 
 ### Debian sid
 
-Para adicionar o **repositório sid** é necessário editar o arquivo `**sources.list**`.
+Para adicionar o **repositório sid** é necessário editar o arquivo `sources.list`.
 
 Para editar o arquivo, abra o terminal e utilize um editor de texto como o `vi` ou [vim](https://www.vim.org/), todavia se você não possui experiência com esses editores instale o [nano](https://www.nano-editor.org/):
 
@@ -113,7 +113,7 @@ libgtk-4-dev \
 libadwaita-1-dev
 ```
 
-Após a instalação a linguagem de programação Python no ChromeOS, o tookit GTK 4 e o binding `PyGObject` estarão instalados e prontos para uso 🚀.
+Após a instalação a linguagem de programação Python no ChromeOS, o toolkit GTK 4 e o binding `PyGObject` estarão instalados e prontos para uso 🚀.
 
 ---
 
@@ -127,7 +127,7 @@ Se você ainda não utiliza, este é um bom momento para testar algumas opções
     
 * [Pyenv](https://github.com/pyenv/pyenv).
     
-* [PDM](https://pdm.fming.dev/).
+* [PDM](https://pdm-project.org/).
     
 * [venv](https://docs.python.org/3/library/venv.html). Nativo.
     
@@ -142,7 +142,7 @@ Acesse a pasta raiz do seu projeto, abra um terminal, em seguida execute o coman
 python3 -m venv venv
 ```
 
-Para criar o ambiente virtual utilizando uma **versão específica** da linguagem de programação Python no ChromeOS pode ser utilizado comando:
+Para criar o ambiente virtual utilizando uma **versão específica** da linguagem de programação Python no ChromeOS pode ser utilizado o comando:
 
 ```bash
 python3.X -m venv venv
@@ -185,10 +185,10 @@ Perfeito! Com isso podemos iniciar o desenvolvimento em um ambiente onde as depe
 
 ## Testando
 
-A forma mais simples de testar a comunicação entre a linguagem de programação Python no ChromeOS e o toolkit gráfico GTK é executar no terminal o comando:
+A forma mais simples de testar a comunicação entre a linguagem de programação Python no ChromeOS e as bibliotecas GTK e libadwaita é executar no terminal o comando:
 
 ```bash
-python3 -c "import gi"
+python3 -c "import gi; gi.require_version('Gtk', '4.0'); gi.require_version('Adw', '1'); from gi.repository import Gtk, Adw"
 ```
 
 > ⚠️ Lembre-se que o comando deve ser executado com o ambiente virtual ativo!
@@ -212,15 +212,13 @@ gi.require_version(namespace='Adw', version='1')
 
 from gi.repository import Adw, Gio, Gtk
 
-Adw.init()
-
 
 class ExampleWindow(Gtk.ApplicationWindow):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
 
-        self.set_title(title='Python - PyGObjet - GTK:')
+        self.set_title(title='Python - PyGObject - GTK')
         self.set_default_size(width=int(1366 / 2), height=int(768 / 2))
         self.set_size_request(width=int(1366 / 2), height=int(768 / 2))
 
@@ -243,7 +241,7 @@ class ExampleApplication(Adw.Application):
 
     def __init__(self):
         super().__init__(application_id='br.com.justcode.Example',
-                         flags=Gio.ApplicationFlags.FLAGS_NONE)
+                         flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
 
         self.create_action('quit', self.exit_app, ['<primary>q'])
         self.create_action('preferences', self.on_preferences_action)
@@ -255,13 +253,13 @@ class ExampleApplication(Adw.Application):
         win.present()
 
     def do_startup(self):
-        Gtk.Application.do_startup(self)
+        super().do_startup()
 
     def do_shutdown(self):
-        Gtk.Application.do_shutdown(self)
+        super().do_shutdown()
 
     def on_preferences_action(self, action, param):
-        print('Ação app.preferences foi ativa.')
+        print('Ação app.preferences foi ativada.')
 
     def exit_app(self, action, param):
         self.quit()
