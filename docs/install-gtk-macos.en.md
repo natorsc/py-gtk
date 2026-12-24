@@ -1,14 +1,12 @@
-# How to create a Python and GTK Application on macOS
-
-## Setting Up Your Development Environment for Python Applications with GTK on macOS
+# How to Create a Python and GTK Application on macOS
 
 This guide outlines how to set up your development environment on macOS to create applications using the [Python](https://www.python.org/) programming language ([PyGObject](https://pypi.org/project/PyGObject/)) and the [GTK](https://www.gtk.org/) graphical toolkit.
 
 Setting up your development environment on macOS is a straightforward process. In most cases, all necessary packages are readily available through [Homebrew](https://brew.sh/).
 
-### Installation
+## Installation
 
-The following commands will enable the PyGObject binding to run both within your local Python installation and, as recommended, within a virtual environment.
+The following command will enable the PyGObject binding to run both within your local Python installation and, as recommended, within a virtual environment.
 
 ```bash
 brew install \
@@ -27,26 +25,28 @@ If you don't already use them, now is an excellent time to explore some options:
   * [Poetry](https://python-poetry.org/)
   * [Pipenv](https://pipenv.pypa.io/en/latest/)
   * [Pyenv](https://github.com/pyenv/pyenv)
-  * [PDM](https://pdm.fming.dev/)
+  * [PDM](https://pdm-project.org/)
   * [venv](https://docs.python.org/3/library/venv.html) (Native)
   * And others
 
 ### Creating a Virtual Environment
 
-Navigate to your project's root folder, open a terminal, and then execute the following command:
+Navigate to your project's root folder, open a terminal, and then execute the following command using the Python version installed via Homebrew:
 
 ```bash
-python3 -m venv venv
+python3.14 -m venv venv
 ```
 
-To create a virtual environment using a **specific version** of the Python programming language, you can use the command:
+> ℹ️ If `python3` in your terminal already points to the Homebrew Python installation (check with `python3 --version`), you can also use `python3 -m venv venv`.
+
+To create a virtual environment using another **specific version** of the Python programming language, you can use the command:
 
 ```bash
 python3.X -m venv venv
 ```
 
 > ⚠️ Replace `X` with the Python version you wish to use.
-> ⚠️ The desired version must already be installed on your operating system\!
+> ⚠️ The desired version must already be installed on your operating system!
 
 ### Activating the Virtual Environment
 
@@ -75,23 +75,25 @@ pygobject \
 PyGObject-stubs
 ```
 
+> ℹ️ Installing `pygobject` via `pip` may compile from source. If you encounter build errors, ensure the Xcode Command Line Tools are installed by running `xcode-select --install`.
+
 With these steps complete, you can now begin development in an environment with isolated dependencies.
 
 ## Testing
 
-The simplest way to test the communication between the Python programming language and the GTK graphical toolkit is to execute the following command in your terminal:
+The simplest way to test the communication between the Python programming language and the GTK and libadwaita libraries is to execute the following command in your terminal:
 
 ```bash
-python3 -c "import gi"
+python3 -c "import gi; gi.require_version('Gtk', '4.0'); gi.require_version('Adw', '1'); from gi.repository import Gtk, Adw"
 ```
 
-> ⚠️ Remember that this command must be executed with the virtual environment active\!
+> ⚠️ Remember that this command must be executed with the virtual environment active!
 
 If no errors are returned after executing the command, your installation and configuration are correct.
 
 ## Example Code
 
-To test your setup in your text editor or IDE, use the following example code:
+To test your setup in your text editor or IDE, save the following code as `main.py` and run `python3 main.py` with the virtual environment active:
 
 ```python
 # -*- coding: utf-8 -*-
@@ -103,8 +105,6 @@ gi.require_version(namespace='Gtk', version='4.0')
 gi.require_version(namespace='Adw', version='1')
 
 from gi.repository import Adw, Gio, Gtk
-
-Adw.init()
 
 
 class ExampleWindow(Gtk.ApplicationWindow):
@@ -135,7 +135,7 @@ class ExampleApplication(Adw.Application):
 
     def __init__(self):
         super().__init__(application_id='br.com.justcode.Example',
-                         flags=Gio.ApplicationFlags.FLAGS_NONE)
+                         flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
 
         self.create_action('quit', self.exit_app, ['<primary>q'])
         self.create_action('preferences', self.on_preferences_action)
@@ -147,10 +147,10 @@ class ExampleApplication(Adw.Application):
         win.present()
 
     def do_startup(self):
-        Gtk.Application.do_startup(self)
+        super().do_startup()
 
     def do_shutdown(self):
-        Gtk.Application.do_shutdown(self)
+        super().do_shutdown()
 
     def on_preferences_action(self, action, param):
         print('app.preferences action was activated.')

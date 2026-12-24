@@ -6,7 +6,7 @@ Preparar o ambiente de desenvolvimento no macOS é um processo direto. Na maiori
 
 ## Instalação
 
-Os comandos a seguir permitirão a execução do binding PyGObject tanto na instalação local do Python quanto em um ambiente virtual (recomendado).
+O comando a seguir permitirá a execução do binding PyGObject tanto na instalação local do Python quanto em um ambiente virtual (recomendado).
 
 ```bash
 brew install \
@@ -25,26 +25,28 @@ Se você ainda não os utiliza, este é um bom momento para explorar algumas op�
   * [Poetry](https://python-poetry.org/)
   * [Pipenv](https://pipenv.pypa.io/en/latest/)
   * [Pyenv](https://github.com/pyenv/pyenv)
-  * [PDM](https://pdm.fming.dev/)
+  * [PDM](https://pdm-project.org/)
   * [venv](https://docs.python.org/3/library/venv.html) (nativo)
   * Outros
 
 ### Criando um Ambiente Virtual
 
-Acesse a pasta raiz do seu projeto, abra um terminal e execute o seguinte comando:
+Acesse a pasta raiz do seu projeto, abra um terminal e execute o seguinte comando utilizando a versão do Python instalada via Homebrew:
 
 ```bash
-python3 -m venv venv
+python3.14 -m venv venv
 ```
 
-Para criar um ambiente virtual utilizando uma **versão específica** da linguagem Python, você pode usar o comando:
+> ℹ️ Se `python3` no seu terminal já apontar para a instalação do Python do Homebrew (verifique com `python3 --version`), você também pode usar `python3 -m venv venv`.
+
+Para criar um ambiente virtual utilizando outra **versão específica** da linguagem Python, você pode usar o comando:
 
 ```bash
 python3.X -m venv venv
 ```
 
 > ⚠️ Substitua `X` pela versão do Python que você deseja utilizar.
-> ⚠️ A versão desejada deve estar instalada no seu sistema operacional\!
+> ⚠️ A versão desejada deve estar instalada no seu sistema operacional!
 
 ### Ativando o Ambiente Virtual
 
@@ -73,23 +75,25 @@ pygobject \
 PyGObject-stubs
 ```
 
+> ℹ️ A instalação do `pygobject` via `pip` pode exigir compilação a partir do código-fonte. Caso ocorram erros de compilação, certifique-se de que as Xcode Command Line Tools estejam instaladas executando `xcode-select --install`.
+
 Com isso, você pode iniciar o desenvolvimento em um ambiente com dependências isoladas.
 
 ## Testando
 
-A maneira mais simples de testar a comunicação entre a linguagem de programação Python e o toolkit gráfico GTK é executar o seguinte comando no terminal:
+A maneira mais simples de testar a comunicação entre a linguagem de programação Python e as bibliotecas GTK e libadwaita é executar o seguinte comando no terminal:
 
 ```bash
-python3 -c "import gi"
+python3 -c "import gi; gi.require_version('Gtk', '4.0'); gi.require_version('Adw', '1'); from gi.repository import Gtk, Adw"
 ```
 
-> ⚠️ Lembre-se que o comando deve ser executado com o ambiente virtual ativo\!
+> ⚠️ Lembre-se que o comando deve ser executado com o ambiente virtual ativo!
 
 Se nenhum erro for retornado após a execução do comando, a instalação e configuração estão corretas.
 
 ## Código de Exemplo
 
-Para testar a configuração no seu editor de texto ou IDE, utilize o seguinte código de exemplo:
+Para testar a configuração no seu editor de texto ou IDE, salve o seguinte código como `main.py` e execute `python3 main.py` com o ambiente virtual ativo:
 
 ```python
 # -*- coding: utf-8 -*-
@@ -101,8 +105,6 @@ gi.require_version(namespace='Gtk', version='4.0')
 gi.require_version(namespace='Adw', version='1')
 
 from gi.repository import Adw, Gio, Gtk
-
-Adw.init()
 
 
 class ExampleWindow(Gtk.ApplicationWindow):
@@ -133,7 +135,7 @@ class ExampleApplication(Adw.Application):
 
     def __init__(self):
         super().__init__(application_id='br.com.justcode.Example',
-                         flags=Gio.ApplicationFlags.FLAGS_NONE)
+                         flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
 
         self.create_action('quit', self.exit_app, ['<primary>q'])
         self.create_action('preferences', self.on_preferences_action)
@@ -145,10 +147,10 @@ class ExampleApplication(Adw.Application):
         win.present()
 
     def do_startup(self):
-        Gtk.Application.do_startup(self)
+        super().do_startup()
 
     def do_shutdown(self):
-        Gtk.Application.do_shutdown(self)
+        super().do_shutdown()
 
     def on_preferences_action(self, action, param):
         print('Ação app.preferences foi ativa.')
