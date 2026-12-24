@@ -95,6 +95,12 @@ As we can see, the interface code becomes much more readable and simpler with Bl
 
 ## Installation via Repositories
 
+### macOS
+
+```bash
+brew install blueprint-compiler
+```
+
 ### Linux
 
 #### Arch Linux
@@ -133,10 +139,10 @@ sudo apt install blueprint-compiler
 
 > ⚠️ To install `blueprint-compiler` on Microsoft Windows, [MSYS2](https://www.msys2.org/) must be installed and configured.
 
-Open the MSYS2 terminal and run the following command:
+Open the MSYS2 `UCRT64` terminal and run the following command:
 
 ```bash
-pacman -S mingw-w64-x86_64-blueprint-compiler
+pacman -S mingw-w64-ucrt-x86_64-blueprint-compiler
 ```
 
 ---
@@ -181,10 +187,10 @@ sudo apt install git meson ninja-build
 
 > ⚠️ To install `blueprint-compiler` on Microsoft Windows, [MSYS2](https://www.msys2.org/) must be installed and configured.
 
-Open the MSYS2 terminal and install the following dependencies:
+Open the MSYS2 `UCRT64` terminal and install the following dependencies:
 
 ```bash
-pacman -S git mingw-w64-x86_64-meson mingw-w64-x86_64-ninja
+pacman -S git mingw-w64-ucrt-x86_64-meson mingw-w64-ucrt-x86_64-ninja
 ```
 
 ### Installation
@@ -195,7 +201,7 @@ Once the dependencies are installed, **open a terminal** and clone the `blueprin
 git clone https://gitlab.gnome.org/jwestman/blueprint-compiler.git
 ```
 
-> ⚠️ On Windows, use the `MINGW64` terminal from MSYS2.
+> ⚠️ On Windows, use the `UCRT64` terminal from MSYS2.
 
 Next, navigate to the cloned folder:
 

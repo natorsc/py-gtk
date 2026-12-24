@@ -1,10 +1,10 @@
 # Como instalar a linguagem de marcação Gnome Blueprint
 
-Blueprint é uma linguagem de marcação para criação de interfaces gráfica com o toolkit [GTK](https://www.gtk.org/).
+Blueprint é uma linguagem de marcação para criação de interfaces gráficas com o toolkit [GTK](https://www.gtk.org/).
 
 Ela é desenvolvida e mantida pelo [James Westman](https://gitlab.gnome.org/jwestman).
 
-O seu principal objeto é ser uma linguagem de marcação fácil de aprender e que permita a construção de interfaces gráficas de forma rápida e declarativa.
+O seu principal objetivo é ser uma linguagem de marcação fácil de aprender e que permita a construção de interfaces gráficas de forma rápida e declarativa.
 
 É importante notar que a linguagem de marcação Blueprint **não vem para substituir o padrão atual** de construção de interfaces gráficas do GTK, visto que o código blueprint será compilado/transpilado para XML.
 
@@ -12,7 +12,7 @@ Assim como em outros frameworks e toolkits gráficos, o GTK utiliza o padrão [X
 
 Este é um formato amplamente utilizado e bem aceito no geral, contudo ele tende a ser difícil de ler e modificar **manualmente**.
 
-Essa dificuldade tente a gerar uma curva de aprendizado grande e em muitos casos existe a necessidade da utilização de softwares que permitam o desenvolvimento das interfaces gráficas de forma visual.
+Essa dificuldade tende a gerar uma curva de aprendizado grande e em muitos casos existe a necessidade da utilização de softwares que permitam o desenvolvimento das interfaces gráficas de forma visual.
 
 Alguns exemplos desses softwares são:
 
@@ -94,6 +94,12 @@ Como podemos ver o código da interface gráfica se torna bem mais legível e si
 
 ## Instalação via repositórios
 
+### macOS
+
+```bash
+brew install blueprint-compiler
+```
+
 ### Linux
 
 #### Arch Linux
@@ -136,18 +142,18 @@ blueprint-compiler
 
 > ⚠️ Para realizar a instalação do `blueprint-compiler` no Microsoft Windows é necessário que o [MSYS2](https://www.msys2.org/) esteja instalado e configurado.
 
-Abra o terminal do MSYS2 e execute no terminal o comando:
+Abra o terminal `UCRT64` do MSYS2 e execute o comando:
 
 ```bash
 pacman -S \
-mingw-w64-x86_64-blueprint-compiler
+mingw-w64-ucrt-x86_64-blueprint-compiler
 ```
 
 ---
 
 ## Instalação via código fonte
 
-Para obter a ultima versão do `blueprint-compiler` podemos realizar a instalação do mesmo a partir do seu código fonte.
+Para obter a última versão do `blueprint-compiler` podemos realizar a instalação do mesmo a partir do seu código fonte.
 
 ### Dependências
 
@@ -200,13 +206,13 @@ ninja-build
 
 > ⚠️ Para realizar a instalação do `blueprint-compiler` no Microsoft Windows é necessário que o [MSYS2](https://www.msys2.org/) esteja instalado e configurado.
 
-Abra o terminal do MSYS2 e instale as seguinte dependências:
+Abra o terminal `UCRT64` do MSYS2 e instale as seguintes dependências:
 
 ```bash
 pacman -S \
 git \
-mingw-w64-x86_64-meson \
-mingw-w64-x86_64-ninja
+mingw-w64-ucrt-x86_64-meson \
+mingw-w64-ucrt-x86_64-ninja
 ```
 
 ### Instalação
@@ -217,7 +223,7 @@ Assim que as dependências estiverem instaladas **abra um terminal** e clone o r
 git clone https://gitlab.gnome.org/jwestman/blueprint-compiler.git
 ```
 
-> ⚠️ No caso do Microsoft Windows utilize o terminal `MINGW64` do MSYS2.
+> ⚠️ No caso do Microsoft Windows utilize o terminal `UCRT64` do MSYS2.
 
 Agora acesse a pasta que foi clonada:
 
@@ -275,7 +281,7 @@ blueprint-compiler --help
 
 Alguns editores de texto possuem suporte para a linguagem de marcação Blueprint.
 
-Dentro os principais temos:
+Dentre os principais temos:
 
 - [GNU Emacs (DrBluefall)](https://github.com/DrBluefall/blueprint-mode).
 - [Visual Studio Code (Bodil Stokke)](https://marketplace.visualstudio.com/items?itemName=bodil.blueprint-gtk).

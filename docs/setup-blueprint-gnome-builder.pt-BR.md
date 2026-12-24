@@ -1,12 +1,12 @@
 # Como configurar a linguagem de marcação Blueprint no Gnome Builder
 
-Abrar o terminal do Gnome Builder na raíz do projeto e execute o comando `blueprint-compiler port`:
+Abra o terminal do Gnome Builder na raiz do projeto e execute o comando `blueprint-compiler port`:
 
 ![Executando o comando blueprint port](./images/gnome-builder/blueprint-compiler-port.png)
 
 No arquivo `./src/meson.build` crie a variável `blueprints`:
 
-```bash
+```meson
 blueprints = custom_target('blueprints',
   input: files(
     'shortcuts-dialog.blp',
@@ -19,7 +19,7 @@ blueprints = custom_target('blueprints',
 
 ![Criando a variável blueprints](./images/gnome-builder/blueprint-custom-target.png)
 
-> Ao finalizar a configuração salve o arquivo e pressione enter no terminal para continuar com as configuração.
+> Ao finalizar a configuração salve o arquivo e pressione enter no terminal para continuar com as configurações.
 
 Agora na variável `gnome.compile_resources()` adicione `dependencies: blueprints`:
 
@@ -27,7 +27,7 @@ Agora na variável `gnome.compile_resources()` adicione `dependencies: blueprint
 
 > Novamente salve o arquivo e pressione enter no terminal.
 
-Para os proximos passos analise o que é exibido no terminal e avance conforme as suas necessidades:
+Para os próximos passos analise o que é exibido no terminal e avance conforme as suas necessidades:
 
 ```bash
 STEP 5: Update POTFILES.in

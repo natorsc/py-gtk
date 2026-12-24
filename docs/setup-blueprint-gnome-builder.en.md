@@ -7,7 +7,7 @@ Open the Gnome Builder terminal at the root of your project and run the command 
 
 In the `./src/meson.build` file, create the variable `blueprints`:
 
-```bash
+```meson
 blueprints = custom_target('blueprints',
   input: files(
     'shortcuts-dialog.blp',
