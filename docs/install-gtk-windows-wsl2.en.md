@@ -16,7 +16,7 @@ Open PowerShell or CMD **as an administrator** and run the command:
 
 ```ps1
 wsl --install
-````
+```
 
 Once the command finishes installing all WSL 2 components and the [Ubuntu](https://ubuntu.com/download) Linux distribution, **restart your computer**.
 
@@ -42,7 +42,6 @@ ninja-build \
 python3-full \
 python3-dev \
 python3-pip \
-python3-dev \
 python3-gi \
 python3-gi-cairo \
 libcairo2-dev \
@@ -78,8 +77,6 @@ gi.require_version(namespace='Adw', version='1')
 
 from gi.repository import Adw, Gio, Gtk
 
-Adw.init()
-
 
 class ExampleWindow(Gtk.ApplicationWindow):
 
@@ -109,7 +106,7 @@ class ExampleApplication(Adw.Application):
 
     def __init__(self):
         super().__init__(application_id='br.com.justcode.Example',
-                         flags=Gio.ApplicationFlags.FLAGS_NONE)
+                         flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
 
         self.create_action('quit', self.exit_app, ['<primary>q'])
         self.create_action('preferences', self.on_preferences_action)
@@ -121,10 +118,10 @@ class ExampleApplication(Adw.Application):
         win.present()
 
     def do_startup(self):
-        Gtk.Application.do_startup(self)
+        super().do_startup()
 
     def do_shutdown(self):
-        Gtk.Application.do_shutdown(self)
+        super().do_shutdown()
 
     def on_preferences_action(self, action, param):
         print('Action app.preferences was activated.')

@@ -42,7 +42,6 @@ ninja-build \
 python3-full \
 python3-dev \
 python3-pip \
-python3-dev \
 python3-gi \
 python3-gi-cairo \
 libcairo2-dev \
@@ -78,8 +77,6 @@ gi.require_version(namespace='Adw', version='1')
 
 from gi.repository import Adw, Gio, Gtk
 
-Adw.init()
-
 
 class ExampleWindow(Gtk.ApplicationWindow):
 
@@ -109,7 +106,7 @@ class ExampleApplication(Adw.Application):
 
     def __init__(self):
         super().__init__(application_id='br.com.justcode.Example',
-                         flags=Gio.ApplicationFlags.FLAGS_NONE)
+                         flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
 
         self.create_action('quit', self.exit_app, ['<primary>q'])
         self.create_action('preferences', self.on_preferences_action)
@@ -121,13 +118,13 @@ class ExampleApplication(Adw.Application):
         win.present()
 
     def do_startup(self):
-        Gtk.Application.do_startup(self)
+        super().do_startup()
 
     def do_shutdown(self):
-        Gtk.Application.do_shutdown(self)
+        super().do_shutdown()
 
     def on_preferences_action(self, action, param):
-        print('Ação app.preferences foi ativa.')
+        print('Ação app.preferences foi ativada.')
 
     def exit_app(self, action, param):
         self.quit()

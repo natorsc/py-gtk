@@ -20,11 +20,11 @@ O instalador é **muito** simples e não é necessário alterar as configuraçõ
 
 Clique em **Next** e avance até finalizar a instalação.
 
-Com o fim da instalação, o terminal `MSYS2 UCRT64` será aberto, excute:
+Com o fim da instalação, o terminal `MSYS2 UCRT64` será aberto, execute:
 
 ```bash
 pacman -Syu
-````
+```
 
 Assim que as atualizações estiverem finalizadas, **pode ser** necessário fechar e abrir o terminal novamente.
 
@@ -56,7 +56,7 @@ Após instalar as **dependências**, precisamos adicionar algumas **pastas** ao 
 
 1.  Acesse as configurações (`settings`) -> pesquise (`Search`) pelo aplicativo "Configurações avançadas do sistema" (`Advanced system settings`) -\> clique em "Variáveis de ambiente" (`Environment variables`).
 
-2.  selecione (`Path`) -> e clique em "Editar" (`Edit`) -> Adicione os seguintes caminhos:
+2.  Selecione (`Path`) -> e clique em "Editar" (`Edit`) -> Adicione o seguinte caminho:
 
 ```txt
 C:\msys64\ucrt64\bin
@@ -65,13 +65,13 @@ C:\msys64\ucrt64\bin
 Após configurar os diretórios acima nas variáveis de ambiente do Microsoft Windows, abra o terminal `MSYS2 UCRT64` (`C:\msys64\ucrt64.exe`) e digite:
 
 ```bash
-python3 -c "import gi"
+python3 -c "import gi; gi.require_version('Gtk', '4.0'); gi.require_version('Adw', '1'); from gi.repository import Gtk, Adw"
 ```
 
 Para testar via **PowerShell** ou outros terminais:
 
 ```bash
-c:\msys64\ucrt64\bin\python3.exe -c "import gi"
+c:\msys64\ucrt64\bin\python3.exe -c "import gi; gi.require_version('Gtk', '4.0'); gi.require_version('Adw', '1'); from gi.repository import Gtk, Adw"
 ```
 
 Se ao executar o comando nenhum erro for retornado, a instalação e configuração estão corretas 👍👋👋.
@@ -90,8 +90,6 @@ gi.require_version(namespace='Gtk', version='4.0')
 gi.require_version(namespace='Adw', version='1')
 
 from gi.repository import Adw, Gio, Gtk
-
-Adw.init()
 
 
 class ExampleWindow(Gtk.ApplicationWindow):
@@ -122,8 +120,8 @@ class ExampleApplication(Adw.Application):
 
     def __init__(self, **kwargs):
         super().__init__(application_id='br.com.justcode.Example',
-                         flags=Gio.ApplicationFlags.FLAGS_NONE,
-                         **kwargs) # Adicionado **kwargs para consistência
+                         flags=Gio.ApplicationFlags.DEFAULT_FLAGS,
+                         **kwargs)
 
         self.create_action('quit', self.exit_app, ['<primary>q'])
         self.create_action('preferences', self.on_preferences_action)
@@ -135,13 +133,13 @@ class ExampleApplication(Adw.Application):
         win.present()
 
     def do_startup(self):
-        Gtk.Application.do_startup(self)
+        super().do_startup()
 
     def do_shutdown(self):
-        Gtk.Application.do_shutdown(self)
+        super().do_shutdown()
 
     def on_preferences_action(self, action, param):
-        print('Ação app.preferences foi ativada.') # Corrigido para "ativada"
+        print('Ação app.preferences foi ativada.')
 
     def exit_app(self, action, param):
         self.quit()
