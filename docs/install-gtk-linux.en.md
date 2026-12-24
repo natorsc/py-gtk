@@ -4,7 +4,7 @@ To prepare your development environment for creating applications with the [Pyth
 
 Setting up the development environment on Linux distributions is quite simple. In most cases, all necessary packages are available in the repositories and can be installed via the distribution's package manager.
 
-It's important to note that, **currently**, the best way to start a new GTK project is by using the [Gnome Builder](https://wiki.gnome.org/Apps/Builder) IDE along with the [Flatpak](https://flatpak.org/) packaging/distribution system 💜.
+It's important to note that, **currently**, the best way to start a new GTK project is by using the [Gnome Builder](https://apps.gnome.org/Builder/) IDE along with the [Flatpak](https://flatpak.org/) packaging/distribution system 💜.
 
 ## Installation
 
@@ -26,17 +26,17 @@ pkgconf \
 gobject-introspection \
 libadwaita \
 blueprint-compiler
-````
+```
 
 ### Fedora
 
-Official website of the [Fedora](https://getfedora.org/) distribution.
+Official website of the [Fedora](https://fedoraproject.org/) distribution.
 
 #### Dependencies
 
 ```bash
 sudo dnf install \
-python3-devel
+python3-devel \
 python3-gobject \
 gtk4 \
 gcc \
@@ -97,7 +97,7 @@ If you are not already using them, this is a good time to explore some options:
   * [Poetry](https://python-poetry.org/).
   * [Pipenv](https://pipenv.pypa.io/en/latest/).
   * [Pyenv](https://github.com/pyenv/pyenv).
-  * [PDM](https://pdm.fming.dev/).
+  * [PDM](https://pdm-project.org/).
   * [venv](https://docs.python.org/3/library/venv.html). Native.
   * Etc.
 
@@ -117,7 +117,7 @@ python3.X -m venv venv
 
 > ⚠️ Replace `X` with the desired Python version.
 
-> ⚠️ The desired version must be installed on your operating system\!
+> ⚠️ The desired version must be installed on your operating system!
 
 ### Activating the Virtual Environment
 
@@ -146,17 +146,17 @@ pygobject \
 PyGObject-stubs
 ```
 
-Perfect\! With this, we can begin development in an environment where dependencies are isolated 😃.
+Perfect! With this, we can begin development in an environment where dependencies are isolated 😃.
 
 ## Testing
 
 The simplest way to test the communication between the Python programming language and the GTK graphical toolkit is to execute the following command in the terminal:
 
 ```bash
-python3 -c "import gi"
+python3 -c "import gi; gi.require_version('Gtk', '4.0'); gi.require_version('Adw', '1'); from gi.repository import Gtk, Adw"
 ```
 
-> ⚠️ Remember that the command must be executed with the virtual environment active\!
+> ⚠️ Remember that the command must be executed with the virtual environment active!
 
 If no errors are returned when executing the command, the installation and configuration are correct 👍👋👋.
 
@@ -174,8 +174,6 @@ gi.require_version(namespace='Gtk', version='4.0')
 gi.require_version(namespace='Adw', version='1')
 
 from gi.repository import Adw, Gio, Gtk
-
-Adw.init()
 
 
 class ExampleWindow(Gtk.ApplicationWindow):
@@ -206,7 +204,7 @@ class ExampleApplication(Adw.Application):
 
     def __init__(self):
         super().__init__(application_id='br.com.justcode.Example',
-                         flags=Gio.ApplicationFlags.FLAGS_NONE)
+                         flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
 
         self.create_action('quit', self.exit_app, ['<primary>q'])
         self.create_action('preferences', self.on_preferences_action)
@@ -218,10 +216,10 @@ class ExampleApplication(Adw.Application):
         win.present()
 
     def do_startup(self):
-        Gtk.Application.do_startup(self)
+        super().do_startup()
 
     def do_shutdown(self):
-        Gtk.Application.do_shutdown(self)
+        super().do_shutdown()
 
     def on_preferences_action(self, action, param):
         print('Action app.preferences was activated.')

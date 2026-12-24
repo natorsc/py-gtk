@@ -4,7 +4,7 @@ Para preparar o ambiente de desenvolvimento para a criação de aplicativos com 
 
 Preparar o ambiente de desenvolvimento em distribuições Linux é bem simples. Na maioria dos casos, todos os pacotes necessários estão nos repositórios e podem ser instalados por meio do gerenciador de pacotes da distribuição.
 
-É importante notar que, **atualmente**, a melhor forma de iniciar um novo projeto GTK é utilizando o IDE [Gnome Builder](https://wiki.gnome.org/Apps/Builder) juntamente com o sistema de empacotamento/distribuição [Flatpak](https://flatpak.org/) 💜.
+É importante notar que, **atualmente**, a melhor forma de iniciar um novo projeto GTK é utilizando o IDE [Gnome Builder](https://apps.gnome.org/Builder/) juntamente com o sistema de empacotamento/distribuição [Flatpak](https://flatpak.org/) 💜.
 
 ## Instalação
 
@@ -26,17 +26,17 @@ pkgconf \
 gobject-introspection \
 libadwaita \
 blueprint-compiler
-````
+```
 
 ### Fedora
 
-Site oficial da distribuição Linux [Fedora](https://getfedora.org/).
+Site oficial da distribuição Linux [Fedora](https://fedoraproject.org/).
 
 #### Dependências
 
 ```bash
 sudo dnf install \
-python3-devel
+python3-devel \
 python3-gobject \
 gtk4 \
 gcc \
@@ -97,7 +97,7 @@ Se você ainda não os utiliza, este é um bom momento para testar algumas opç�
   * [Poetry](https://python-poetry.org/).
   * [Pipenv](https://pipenv.pypa.io/en/latest/).
   * [Pyenv](https://github.com/pyenv/pyenv).
-  * [PDM](https://pdm.fming.dev/).
+  * [PDM](https://pdm-project.org/).
   * [venv](https://docs.python.org/3/library/venv.html). Nativo.
   * Etc.
 
@@ -117,7 +117,7 @@ python3.X -m venv venv
 
 > ⚠️ Substitua o `X` pela versão da linguagem de programação Python que deseja utilizar.
 
-> ⚠️ A versão desejada deve estar instalada no sistema operacional\!
+> ⚠️ A versão desejada deve estar instalada no sistema operacional!
 
 ### Ativando o ambiente virtual
 
@@ -146,17 +146,17 @@ pygobject \
 PyGObject-stubs
 ```
 
-Perfeito\! Com isso, podemos iniciar o desenvolvimento em um ambiente onde as dependências estão isoladas 😃.
+Perfeito! Com isso, podemos iniciar o desenvolvimento em um ambiente onde as dependências estão isoladas 😃.
 
 ## Testando
 
-A forma mais simples de testar a comunicação entre a linguagem de programação Python e o *toolkit* gráfico GTK é executar no terminal o comando:
+A forma mais simples de testar a comunicação entre a linguagem de programação Python e as bibliotecas GTK e libadwaita é executar no terminal o comando:
 
 ```bash
-python3 -c "import gi"
+python3 -c "import gi; gi.require_version('Gtk', '4.0'); gi.require_version('Adw', '1'); from gi.repository import Gtk, Adw"
 ```
 
-> ⚠️ Lembre-se que o comando deve ser executado com o ambiente virtual ativo\!
+> ⚠️ Lembre-se que o comando deve ser executado com o ambiente virtual ativo!
 
 Se ao executar o comando nenhum erro for retornado, a instalação e a configuração estão corretas 👍👋👋.
 
@@ -174,8 +174,6 @@ gi.require_version(namespace='Gtk', version='4.0')
 gi.require_version(namespace='Adw', version='1')
 
 from gi.repository import Adw, Gio, Gtk
-
-Adw.init()
 
 
 class ExampleWindow(Gtk.ApplicationWindow):
@@ -206,7 +204,7 @@ class ExampleApplication(Adw.Application):
 
     def __init__(self):
         super().__init__(application_id='br.com.justcode.Example',
-                         flags=Gio.ApplicationFlags.FLAGS_NONE)
+                         flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
 
         self.create_action('quit', self.exit_app, ['<primary>q'])
         self.create_action('preferences', self.on_preferences_action)
@@ -218,13 +216,13 @@ class ExampleApplication(Adw.Application):
         win.present()
 
     def do_startup(self):
-        Gtk.Application.do_startup(self)
+        super().do_startup()
 
     def do_shutdown(self):
-        Gtk.Application.do_shutdown(self)
+        super().do_shutdown()
 
     def on_preferences_action(self, action, param):
-        print('Ação app.preferences foi ativa.')
+        print('Ação app.preferences foi ativada.')
 
     def exit_app(self, action, param):
         self.quit()
