@@ -46,15 +46,31 @@ Sua doação mantém este projeto vivo e me ajuda a continuar criando e comparti
 
 ---
 
+## Uv
+
+[Site oficial](https://github.com/astral-sh/uv).
+
+### Verificar atualizações:
+
+```bash
+uv tree --outdated --depth=1
+uv lock --upgrade-package nome_do_pacote
+uv sync
+```
+
 ## 📑 Tutoriais
 
-- [Instalar Python e GTK no ChromeOS](./docs/install-gtk-chromeos-pt_BR.md).
-- [Instalar Python e GTK no Linux](./docs/install-gtk-linux-pt_BR.md).
-- [Instalar Python e GTK no macOS](./docs/install-gtk-macos-pt_BR.md).
-- [Instalar Python e GTK no Microsoft Windows](./docs/install-gtk-windows-pt_BR.md).
-- [Instalar Python e GTK no Microsoft Windows WSL 2](./docs/install-gtk-windows-wsl2-pt_BR.md).
-- [Instalar a linguagem de marcação Blueprint](./docs/install-blueprint-markup-language-pt_BR.md).
-- [Configurar a linguagem de marcação Blueprint no Gnome Builder](./docs/setup-blueprint-gnome-builder-pt_BR.md).
+Documentação online: [https://natorsc.github.io/py-gtk/pt-BR/](https://natorsc.github.io/py-gtk/pt-BR/).
+
+- [Instalar Python e GTK no ChromeOS](./docs/install-gtk-chromeos.pt-BR.md).
+- [Instalar Python e GTK no Linux](./docs/install-gtk-linux.pt-BR.md).
+- [Instalar Python e GTK no macOS](./docs/install-gtk-macos.pt-BR.md).
+- [Instalar Python e GTK no Microsoft Windows](./docs/install-gtk-windows.pt-BR.md).
+- [Instalar Python e GTK no Microsoft Windows WSL 2](./docs/install-gtk-windows-wsl2.pt-BR.md).
+- [Instalar a linguagem de marcação Blueprint](./docs/install-blueprint-markup-language.pt-BR.md).
+- [Configurar a linguagem de marcação Blueprint no Gnome Builder](./docs/setup-blueprint-gnome-builder.pt-BR.md).
+- [Empacotar aplicativo Python e GTK 4 em AppImage](./docs/package-gtk-appimage.pt-BR.md).
+- [Criar executável (`.exe`) no Microsoft Windows com Python e GTK 4](./docs/package-gtk-windows-exe.pt-BR.md).
 
 ## 💡 Extra
 
@@ -71,9 +87,9 @@ Sua doação mantém este projeto vivo e me ajuda a continuar criando e comparti
 
 - [Official website](https://www.gnome.org/).
 - [Blog](https://blogs.gnome.org/).
-- [GNOME Human Interface Guidelines (HIG)](https://wiki.gnome.org/Design/HIG).
+- [GNOME Human Interface Guidelines (HIG)](https://developer.gnome.org/hig/).
 
-### Development Tools
+### Ferramentas de Desenvolvimento
 
 - [GNOME Builder](https://apps.gnome.org/pt-BR/app/org.gnome.Builder/).
 - [Workbench](https://apps.gnome.org/pt-BR/app/re.sonny.Workbench/).
@@ -247,8 +263,8 @@ Sua doação mantém este projeto vivo e me ajuda a continuar criando e comparti
 
 ![Gtk.FileDialog (open)](./docs/images/gtk-widgets/file-dialog-open.png "Gtk.FileDialog (open)")
 
-- [Python](/src/gtk-widgets/file-dialog-open/MainWindow.py).
-- [GTK Blueprint](/src/gtk-widgets/file-dialog-open/ui).
+- [Python](./src/gtk-widgets/file-dialog-open/MainWindow.py).
+- [GTK Blueprint](./src/gtk-widgets/file-dialog-open/ui).
 
 ---
 
@@ -290,7 +306,7 @@ Sua doação mantém este projeto vivo e me ajuda a continuar criando e comparti
 
 #### Gtk.HeaderBar
 
-![Gtk.ApplicatHeaderBarion](./docs/images/gtk-widgets/header-bar.png "Gtk.HeaderBar")
+![Gtk.HeaderBar](./docs/images/gtk-widgets/header-bar.png "Gtk.HeaderBar")
 
 - [Python](./src/gtk-widgets/header-bar/MainWindow.py).
 - [GTK Blueprint](./src/gtk-widgets/header-bar/ui).
@@ -342,8 +358,7 @@ Sua doação mantém este projeto vivo e me ajuda a continuar criando e comparti
 
 ---
 
-Pango tags
-==========
+#### Pango tags
 
 ![Gtk.Pango tags](./docs/images/gtk-widgets/pango-tags.png "Gtk.Pango tags")
 

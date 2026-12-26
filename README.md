@@ -48,7 +48,17 @@ Your donation keeps this project alive and helps me continue creating and sharin
 
 ## 📑 Tutorials
 
-- [https://natorsc.github.io/py-gtk/](https://natorsc.github.io/py-gtk/).
+Online documentation: [https://natorsc.github.io/py-gtk/](https://natorsc.github.io/py-gtk/).
+
+* [Install Python and GTK on ChromeOS](./docs/install-gtk-chromeos.en.md).
+* [Install Python and GTK on Linux](./docs/install-gtk-linux.en.md).
+* [Install Python and GTK on macOS](./docs/install-gtk-macos.en.md).
+* [Install Python and GTK on Microsoft Windows](./docs/install-gtk-windows.en.md).
+* [Install Python and GTK on Microsoft Windows WSL 2](./docs/install-gtk-windows-wsl2.en.md).
+* [Install the Gnome Blueprint markup language](./docs/install-blueprint-markup-language.en.md).
+* [Set up Blueprint in Gnome Builder](./docs/setup-blueprint-gnome-builder.en.md).
+* [Package Python and GTK 4 as an AppImage](./docs/package-gtk-appimage.en.md).
+* [Create a Windows executable (`.exe`) with Python and GTK 4](./docs/package-gtk-windows-exe.en.md).
 
 ## 💡 Extra
 
@@ -65,13 +75,13 @@ Your donation keeps this project alive and helps me continue creating and sharin
 
 - [Official website](https://www.gnome.org/).
 - [Blog](https://blogs.gnome.org/).
-- [GNOME Human Interface Guidelines (HIG)](https://wiki.gnome.org/Design/HIG).
+- [GNOME Human Interface Guidelines (HIG)](https://developer.gnome.org/hig/).
 
 ### Development Tools
 
-- [GNOME Builder](https://apps.gnome.org/pt-BR/app/org.gnome.Builder/).
-- [Workbench](https://apps.gnome.org/pt-BR/app/re.sonny.Workbench/).
-- [Cambalache](https://flathub.org/pt-BR/apps/ar.xjuan.Cambalache).
+- [GNOME Builder](https://apps.gnome.org/Builder/).
+- [Workbench](https://apps.gnome.org/Workbench/).
+- [Cambalache](https://flathub.org/apps/ar.xjuan.Cambalache).
 - [Icon Library](https://flathub.org/apps/details/org.gnome.design.IconLibrary).
 - [Typography](https://flathub.org/apps/details/org.gnome.design.Typography).
 - [App Icon Preview](https://flathub.org/apps/details/org.gnome.design.AppIconPreview).
@@ -81,8 +91,8 @@ Your donation keeps this project alive and helps me continue creating and sharin
 
 ### Softwares
 
-- [GNOME Apps](https://apps.gnome.org/pt-BR/).
-- [GNOME circle](https://circle.gnome.org/).
+- [GNOME Apps](https://apps.gnome.org/).
+- [GNOME Circle](https://circle.gnome.org/).
 - [Awesome GTK](https://github.com/valpackett/awesome-gtk).
 
 ### Flatpak
@@ -241,8 +251,8 @@ Your donation keeps this project alive and helps me continue creating and sharin
 
 ![Gtk.FileDialog (open)](./docs/images/gtk-widgets/file-dialog-open.png "Gtk.FileDialog (open)")
 
-- [Python](/src/gtk-widgets/file-dialog-open/MainWindow.py).
-- [GTK Blueprint](/src/gtk-widgets/file-dialog-open/ui).
+- [Python](./src/gtk-widgets/file-dialog-open/MainWindow.py).
+- [GTK Blueprint](./src/gtk-widgets/file-dialog-open/ui).
 
 ---
 
@@ -284,7 +294,7 @@ Your donation keeps this project alive and helps me continue creating and sharin
 
 #### Gtk.HeaderBar
 
-![Gtk.ApplicatHeaderBarion](./docs/images/gtk-widgets/header-bar.png "Gtk.HeaderBar")
+![Gtk.HeaderBar](./docs/images/gtk-widgets/header-bar.png "Gtk.HeaderBar")
 
 - [Python](./src/gtk-widgets/header-bar/MainWindow.py).
 - [GTK Blueprint](./src/gtk-widgets/header-bar/ui).
@@ -336,8 +346,7 @@ Your donation keeps this project alive and helps me continue creating and sharin
 
 ---
 
-Pango tags
-==========
+#### Pango tags
 
 ![Gtk.Pango tags](./docs/images/gtk-widgets/pango-tags.png "Gtk.Pango tags")
 
