@@ -13,7 +13,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
     <property name="content">
       <object class="AdwToolbarView">
         <child type="top">
-          <object class="AdwHeaderBar" id="header_bar"></object>
+          <object class="AdwHeaderBar"></object>
         </child>
         <property name="content">
           <object class="GtkBox">
@@ -31,85 +31,90 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                 </style>
                 <child>
                   <object class="AdwActionRow">
-                    <property name="title">Python - PyGObject - GTK</property>
-                    <property name="subtitle">Python - PyGObject - GTK</property>
+                    <property name="title">Item 01</property>
+                    <property name="subtitle">Adw.ActionRow</property>
+                    <property name="activatable-widget">switch_01</property>
                     <child type="prefix">
                       <object class="GtkImage">
                         <property name="icon-name">accessories-text-editor-symbolic</property>
                       </object>
                     </child>
                     <child type="suffix">
-                      <object class="GtkSwitch">
+                      <object class="GtkSwitch" id="switch_01">
                         <property name="valign">3</property>
-                        <signal name="notify::active" handler="on_switch_button_clicked"/>
+                        <signal name="notify::active" handler="on_switch_toggled"/>
                       </object>
                     </child>
                   </object>
                 </child>
                 <child>
                   <object class="AdwActionRow">
-                    <property name="title">Python - PyGObject - GTK</property>
-                    <property name="subtitle">Python - PyGObject - GTK</property>
+                    <property name="title">Item 02</property>
+                    <property name="subtitle">Adw.ActionRow</property>
+                    <property name="activatable-widget">switch_02</property>
                     <child type="prefix">
                       <object class="GtkImage">
                         <property name="icon-name">accessories-text-editor-symbolic</property>
                       </object>
                     </child>
                     <child type="suffix">
-                      <object class="GtkSwitch">
+                      <object class="GtkSwitch" id="switch_02">
                         <property name="valign">3</property>
-                        <signal name="notify::active" handler="on_switch_button_clicked"/>
+                        <signal name="notify::active" handler="on_switch_toggled"/>
                       </object>
                     </child>
                   </object>
                 </child>
                 <child>
                   <object class="AdwActionRow">
-                    <property name="title">Python - PyGObject - GTK</property>
-                    <property name="subtitle">Python - PyGObject - GTK</property>
+                    <property name="title">Item 03</property>
+                    <property name="subtitle">Adw.ActionRow</property>
+                    <property name="activatable-widget">switch_03</property>
                     <child type="prefix">
                       <object class="GtkImage">
                         <property name="icon-name">accessories-text-editor-symbolic</property>
                       </object>
                     </child>
                     <child type="suffix">
-                      <object class="GtkSwitch">
+                      <object class="GtkSwitch" id="switch_03">
                         <property name="valign">3</property>
-                        <signal name="notify::active" handler="on_switch_button_clicked"/>
+                        <signal name="notify::active" handler="on_switch_toggled"/>
                       </object>
                     </child>
                   </object>
                 </child>
                 <child>
                   <object class="AdwActionRow">
-                    <property name="title">Python - PyGObject - GTK</property>
-                    <property name="subtitle">Python - PyGObject - GTK</property>
+                    <property name="title">Item 04</property>
+                    <property name="subtitle">Adw.ActionRow</property>
+                    <property name="activatable-widget">switch_04</property>
                     <child type="prefix">
                       <object class="GtkImage">
                         <property name="icon-name">accessories-text-editor-symbolic</property>
                       </object>
                     </child>
                     <child type="suffix">
-                      <object class="GtkSwitch">
+                      <object class="GtkSwitch" id="switch_04">
                         <property name="valign">3</property>
-                        <signal name="notify::active" handler="on_switch_button_clicked"/>
+                        <signal name="notify::active" handler="on_switch_toggled"/>
                       </object>
                     </child>
                   </object>
                 </child>
                 <child>
                   <object class="AdwActionRow">
-                    <property name="title">Python - PyGObject - GTK</property>
-                    <property name="subtitle">Python - PyGObject - GTK</property>
+                    <property name="title">Item 05</property>
+                    <property name="subtitle">Adw.ActionRow</property>
+                    <property name="activatable-widget">switch_05</property>
                     <child type="prefix">
                       <object class="GtkImage">
                         <property name="icon-name">accessories-text-editor-symbolic</property>
                       </object>
                     </child>
                     <child type="suffix">
-                      <object class="GtkSwitch">
+                      <object class="GtkSwitch" id="switch_05">
                         <property name="valign">3</property>
-                        <signal name="notify::active" handler="on_switch_button_clicked"/>
+                        <signal name="notify::active" handler="on_switch_toggled"/>
                       </object>
                     </child>
                   </object>

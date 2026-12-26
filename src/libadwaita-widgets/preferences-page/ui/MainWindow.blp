@@ -31,7 +31,7 @@ template $ExampleWindow: Adw.ApplicationWindow {
 
             Switch {
               valign: center;
-              notify::active => $on_switch_button_clicked();
+              notify::active => $on_switch_toggled();
             }
           }
 
@@ -43,7 +43,7 @@ template $ExampleWindow: Adw.ApplicationWindow {
 
             Switch switch {
               valign: center;
-              notify::active => $on_switch_button_clicked();
+              notify::active => $on_switch_toggled();
             }
           }
         }

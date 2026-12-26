@@ -36,7 +36,7 @@ class ExampleWindow(Adw.ApplicationWindow):
         print("Button pressed.")
 
     @Gtk.Template.Callback()
-    def on_switch_button_clicked(self, switch, GParamBoolean):
+    def on_switch_toggled(self, switch, _pspec):
         if switch.get_active():
             print("Button checked")
         else:
@@ -59,10 +59,10 @@ class ExampleApplication(Adw.Application):
         win.present()
 
     def do_startup(self):
-        Gtk.Application.do_startup(self)
+        super().do_startup()
 
     def do_shutdown(self):
-        Gtk.Application.do_shutdown(self)
+        super().do_shutdown()
 
     def exit_app(self, action, param):
         self.quit()

@@ -21,7 +21,7 @@ class ExampleWindow(Adw.ApplicationWindow):
         self.set_size_request(width=683, height=384)
 
         adw_toolbar_view = Adw.ToolbarView.new()
-        self.set_content(adw_toolbar_view)
+        self.set_content(content=adw_toolbar_view)
 
         adw_header_bar = Adw.HeaderBar.new()
         adw_toolbar_view.add_top_bar(widget=adw_header_bar)
@@ -49,7 +49,7 @@ class ExampleWindow(Adw.ApplicationWindow):
 
         switch_01 = Gtk.Switch.new()
         switch_01.set_valign(align=Gtk.Align.CENTER)
-        switch_01.connect("notify::active", self.on_switch_button_clicked)
+        switch_01.connect("notify::active", self.on_switch_toggled)
 
         adw_action_row_01 = Adw.ActionRow.new()
         adw_action_row_01.add_prefix(
@@ -62,7 +62,7 @@ class ExampleWindow(Adw.ApplicationWindow):
 
         switch_02 = Gtk.Switch.new()
         switch_02.set_valign(align=Gtk.Align.CENTER)
-        switch_02.connect("notify::active", self.on_switch_button_clicked)
+        switch_02.connect("notify::active", self.on_switch_toggled)
 
         adw_action_row_02 = Adw.ActionRow.new()
         adw_action_row_02.add_prefix(
@@ -79,7 +79,7 @@ class ExampleWindow(Adw.ApplicationWindow):
     def on_button_clicked(self, button):
         print("Button pressed.")
 
-    def on_switch_button_clicked(self, switch, GParamBoolean):
+    def on_switch_toggled(self, switch, _pspec):
         if switch.get_active():
             print("Button checked")
         else:
@@ -102,10 +102,10 @@ class ExampleApplication(Adw.Application):
         win.present()
 
     def do_startup(self):
-        Gtk.Application.do_startup(self)
+        super().do_startup()
 
     def do_shutdown(self):
-        Gtk.Application.do_shutdown(self)
+        super().do_shutdown()
 
     def exit_app(self, action, param):
         self.quit()

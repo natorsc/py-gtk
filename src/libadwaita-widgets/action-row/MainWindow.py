@@ -18,10 +18,9 @@ class ExampleWindow(Adw.ApplicationWindow):
         super().__init__(**kwargs)
         self.set_title(title="Python - PyGObject - GTK")
         self.set_default_size(width=683, height=384)
-        self.set_size_request(width=683, height=384)
 
         adw_toolbar_view = Adw.ToolbarView.new()
-        self.set_content(adw_toolbar_view)
+        self.set_content(content=adw_toolbar_view)
 
         adw_header_bar = Adw.HeaderBar.new()
         adw_toolbar_view.add_top_bar(widget=adw_header_bar)
@@ -33,10 +32,10 @@ class ExampleWindow(Adw.ApplicationWindow):
         vbox.set_margin_start(margin=12)
         adw_toolbar_view.set_content(content=vbox)
 
-        self.listbox = Gtk.ListBox.new()
-        self.listbox.set_selection_mode(mode=Gtk.SelectionMode.NONE)
-        self.listbox.add_css_class(css_class="boxed-list")
-        vbox.append(child=self.listbox)
+        listbox = Gtk.ListBox.new()
+        listbox.set_selection_mode(mode=Gtk.SelectionMode.NONE)
+        listbox.add_css_class(css_class="boxed-list")
+        vbox.append(child=listbox)
 
         for item in ITEMS:
             icon = Gtk.Image.new_from_icon_name(
@@ -45,16 +44,17 @@ class ExampleWindow(Adw.ApplicationWindow):
 
             switch = Gtk.Switch.new()
             switch.set_valign(align=Gtk.Align.CENTER)
-            switch.connect("notify::active", self.on_switch_button_clicked)
+            switch.connect("notify::active", self.on_switch_toggled)
 
             adw_action_row = Adw.ActionRow.new()
             adw_action_row.set_title(title=item)
             adw_action_row.set_subtitle(subtitle="Adw.ActionRow")
             adw_action_row.add_prefix(widget=icon)
             adw_action_row.add_suffix(widget=switch)
-            self.listbox.append(child=adw_action_row)
+            adw_action_row.set_activatable_widget(widget=switch)
+            listbox.append(child=adw_action_row)
 
-    def on_switch_button_clicked(self, switch, GParamBoolean):
+    def on_switch_toggled(self, switch, _pspec):
         if switch.get_active():
             print("Button checked")
         else:
@@ -77,10 +77,10 @@ class ExampleApplication(Adw.Application):
         win.present()
 
     def do_startup(self):
-        Gtk.Application.do_startup(self)
+        super().do_startup()
 
     def do_shutdown(self):
-        Gtk.Application.do_shutdown(self)
+        super().do_shutdown()
 
     def exit_app(self, action, param):
         self.quit()

@@ -25,6 +25,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
             <property name="spacing">12</property>
             <child>
               <object class="GtkListBox">
+                <property name="selection-mode">0</property>
                 <style>
                   <class name="boxed-list"/>
                 </style>

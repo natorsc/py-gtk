@@ -38,7 +38,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                         <child>
                           <object class="GtkSwitch">
                             <property name="valign">3</property>
-                            <signal name="notify::active" handler="on_switch_button_clicked"/>
+                            <signal name="notify::active" handler="on_switch_toggled"/>
                           </object>
                         </child>
                       </object>
@@ -52,7 +52,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                         <child>
                           <object class="GtkSwitch" id="switch">
                             <property name="valign">3</property>
-                            <signal name="notify::active" handler="on_switch_button_clicked"/>
+                            <signal name="notify::active" handler="on_switch_toggled"/>
                           </object>
                         </child>
                       </object>

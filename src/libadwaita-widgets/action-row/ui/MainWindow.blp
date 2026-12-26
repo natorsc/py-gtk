@@ -8,7 +8,7 @@ template $ExampleWindow: Adw.ApplicationWindow {
 
   content: Adw.ToolbarView {
     [top]
-    Adw.HeaderBar header_bar {}
+    Adw.HeaderBar {}
 
     content: Gtk.Box {
       orientation: vertical;
@@ -26,8 +26,9 @@ template $ExampleWindow: Adw.ApplicationWindow {
         ]
 
         Adw.ActionRow {
-          title: "Python - PyGObject - GTK";
-          subtitle: "Python - PyGObject - GTK";
+          title: "Item 01";
+          subtitle: "Adw.ActionRow";
+          activatable-widget: switch_01;
 
           [prefix]
           Gtk.Image {
@@ -35,15 +36,16 @@ template $ExampleWindow: Adw.ApplicationWindow {
           }
 
           [suffix]
-          Gtk.Switch {
+          Gtk.Switch switch_01 {
             valign: center;
-            notify::active => $on_switch_button_clicked();
+            notify::active => $on_switch_toggled();
           }
         }
 
         Adw.ActionRow {
-          title: "Python - PyGObject - GTK";
-          subtitle: "Python - PyGObject - GTK";
+          title: "Item 02";
+          subtitle: "Adw.ActionRow";
+          activatable-widget: switch_02;
 
           [prefix]
           Gtk.Image {
@@ -51,15 +53,16 @@ template $ExampleWindow: Adw.ApplicationWindow {
           }
 
           [suffix]
-          Gtk.Switch {
+          Gtk.Switch switch_02 {
             valign: center;
-            notify::active => $on_switch_button_clicked();
+            notify::active => $on_switch_toggled();
           }
         }
 
         Adw.ActionRow {
-          title: "Python - PyGObject - GTK";
-          subtitle: "Python - PyGObject - GTK";
+          title: "Item 03";
+          subtitle: "Adw.ActionRow";
+          activatable-widget: switch_03;
 
           [prefix]
           Gtk.Image {
@@ -67,15 +70,16 @@ template $ExampleWindow: Adw.ApplicationWindow {
           }
 
           [suffix]
-          Gtk.Switch {
+          Gtk.Switch switch_03 {
             valign: center;
-            notify::active => $on_switch_button_clicked();
+            notify::active => $on_switch_toggled();
           }
         }
 
         Adw.ActionRow {
-          title: "Python - PyGObject - GTK";
-          subtitle: "Python - PyGObject - GTK";
+          title: "Item 04";
+          subtitle: "Adw.ActionRow";
+          activatable-widget: switch_04;
 
           [prefix]
           Gtk.Image {
@@ -83,15 +87,16 @@ template $ExampleWindow: Adw.ApplicationWindow {
           }
 
           [suffix]
-          Gtk.Switch {
+          Gtk.Switch switch_04 {
             valign: center;
-            notify::active => $on_switch_button_clicked();
+            notify::active => $on_switch_toggled();
           }
         }
 
         Adw.ActionRow {
-          title: "Python - PyGObject - GTK";
-          subtitle: "Python - PyGObject - GTK";
+          title: "Item 05";
+          subtitle: "Adw.ActionRow";
+          activatable-widget: switch_05;
 
           [prefix]
           Gtk.Image {
@@ -99,9 +104,9 @@ template $ExampleWindow: Adw.ApplicationWindow {
           }
 
           [suffix]
-          Gtk.Switch {
+          Gtk.Switch switch_05 {
             valign: center;
-            notify::active => $on_switch_button_clicked();
+            notify::active => $on_switch_toggled();
           }
         }
       }
