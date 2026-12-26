@@ -1,3 +1,4 @@
+
 site_name: Python GTK
 site_description: Creating graphical interfaces with Python (PyGObject) and GTK 4 with libadwaita
 site_url: https://natorsc.github.io/py-gtk/
@@ -6,6 +7,7 @@ repo_name: natorsc/py-gtk
 
 theme:
   name: material
+  variant: classic
   language: en
   favicon: images/favicon/br.com.justcode.Gtk.png
   features:
@@ -45,46 +47,23 @@ markdown_extensions:
   - pymdownx.snippets
   - pymdownx.superfences
 
+exclude_docs: |
+  *.pt-BR.md
+
 nav:
   - Home: index.md
   - Installation:
-      - Linux: install-gtk-linux.md
-      - Windows (MSYS2): install-gtk-windows.md
-      - Windows (WSL 2): install-gtk-windows-wsl2.md
-      - macOS: install-gtk-macos.md
-      - ChromeOS: install-gtk-chromeos.md
+      - Linux: install-gtk-linux.en.md
+      - Windows (MSYS2): install-gtk-windows.en.md
+      - Windows (WSL 2): install-gtk-windows-wsl2.en.md
+      - macOS: install-gtk-macos.en.md
+      - ChromeOS: install-gtk-chromeos.en.md
   - Blueprint:
-      - Install Blueprint: install-blueprint-markup-language.md
-      - Setup in Gnome Builder: setup-blueprint-gnome-builder.md
+      - Install Blueprint: install-blueprint-markup-language.en.md
+      - Setup in Gnome Builder: setup-blueprint-gnome-builder.en.md
   - Packaging:
-      - AppImage (Linux): package-gtk-appimage.md
-      - Executable (.exe on Windows): package-gtk-windows-exe.md
-
-extra:
-  alternate:
-    - name: English
-      link: /py-gtk/
-      lang: en
-    - name: Português
-      link: /py-gtk/pt-BR/
-      lang: pt-BR
+      - AppImage (Linux): package-gtk-appimage.en.md
+      - Executable (.exe on Windows): package-gtk-windows-exe.en.md
 
 plugins:
   - search
-  - i18n:
-      docs_structure: suffix
-      languages:
-        - locale: en
-          name: English
-          default: true
-          build: true
-        - locale: pt-BR
-          name: Português
-          build: true
-          nav_translations:
-            Home: Início
-            Installation: Instalação
-            Packaging: Empacotamento
-            Install Blueprint: Instalar Blueprint
-            Setup in Gnome Builder: Configurar no Gnome Builder
-            Executable (.exe on Windows): Executável (.exe no Windows)

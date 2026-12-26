@@ -11,7 +11,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
       - name: Install docs dependencies
-        run: pip install mkdocs-material mkdocs-static-i18n ghp-import
+        run: pip install "zensical>=0.1.8,<0.2" "ghp-import>=2.1.0"
+
+      - name: Build documentation
+        run: zensical build --clean --strict
+
       - name: Deploy documentation
-        run: mkdocs gh-deploy --force
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ghp-import -n -p -f site
