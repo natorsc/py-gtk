@@ -15,7 +15,7 @@ template $ExampleWindow: Adw.ApplicationWindow {
         [top]
         Adw.HeaderBar {}
 
-        content: Box {
+        content: Gtk.Box {
           orientation: vertical;
           spacing: 12;
           margin-top: 12;
@@ -23,12 +23,12 @@ template $ExampleWindow: Adw.ApplicationWindow {
           margin-bottom: 12;
           margin-start: 12;
 
-          Label {
+          Gtk.Label {
             label: "Page 01";
             vexpand: true;
           }
 
-          Button {
+          Gtk.Button {
             label: "Go to page 02";
             action-name: "navigation.push";
             action-target: "'page-02'";
@@ -45,7 +45,7 @@ template $ExampleWindow: Adw.ApplicationWindow {
         [top]
         Adw.HeaderBar {}
 
-        content: Box {
+        content: Gtk.Box {
           orientation: vertical;
           spacing: 12;
           margin-top: 12;
@@ -53,7 +53,7 @@ template $ExampleWindow: Adw.ApplicationWindow {
           margin-bottom: 12;
           margin-start: 12;
 
-          Label {
+          Gtk.Label {
             label: "Page 02";
             vexpand: true;
           }

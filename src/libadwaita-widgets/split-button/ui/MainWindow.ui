@@ -26,7 +26,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
             <child>
               <object class="AdwSplitButton">
                 <property name="halign">3</property>
-                <property name="popover">popover_menu</property>
+                <property name="menu-model">adw_split_button_menu</property>
                 <signal name="clicked" handler="on_split_button_clicked"/>
                 <property name="child">
                   <object class="AdwButtonContent">
@@ -42,9 +42,6 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
       </object>
     </property>
   </template>
-  <object class="GtkPopoverMenu" id="popover_menu">
-    <property name="menu-model">adw_split_button_menu</property>
-  </object>
   <menu id="adw_split_button_menu">
     <section>
       <item>

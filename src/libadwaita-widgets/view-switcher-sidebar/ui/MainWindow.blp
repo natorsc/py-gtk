@@ -19,7 +19,7 @@ template $ExampleWindow: Adw.ApplicationWindow {
       tag: "sidebar";
       title: _("Sidebar");
 
-      Adw.ToolbarView {
+      child: Adw.ToolbarView {
         [top]
         Adw.HeaderBar {}
 
@@ -27,14 +27,14 @@ template $ExampleWindow: Adw.ApplicationWindow {
           stack: stack;
           activated => $on_view_switcher_sidebar_activated_cb();
         };
-      }
+      };
     };
 
     content: Adw.NavigationPage {
       tag: "content";
       title: _("Content");
 
-      Adw.ToolbarView {
+      child: Adw.ToolbarView {
         [top]
         Adw.HeaderBar {}
 
@@ -57,7 +57,7 @@ template $ExampleWindow: Adw.ApplicationWindow {
             };
           }
         };
-      }
+      };
     };
   };
 }

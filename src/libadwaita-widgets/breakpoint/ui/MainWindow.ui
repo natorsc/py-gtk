@@ -25,7 +25,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
     </property>
     <child>
       <object class="AdwBreakpoint">
-        <condition>max-width: 700</condition>
+        <condition>max-width: 700sp</condition>
         <setter object="adw_status_page" property="icon-name">audio-volume-muted-symbolic</setter>
       </object>
     </child>

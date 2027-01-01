@@ -18,7 +18,7 @@ template $ExampleWindow: Adw.ApplicationWindow {
       margin-bottom: 12;
       margin-start: 12;
 
-      ListBox {
+      Gtk.ListBox {
         selection-mode: none;
 
         styles [
@@ -30,7 +30,7 @@ template $ExampleWindow: Adw.ApplicationWindow {
           subtitle: "Python - PyGObject - GTK";
 
           [prefix]
-          Image {
+          Gtk.Image {
             icon-name: "accessories-text-editor-symbolic";
           }
 
@@ -38,38 +38,11 @@ template $ExampleWindow: Adw.ApplicationWindow {
             label: "<big>Lorem ipsum</big>\n\nLorem ipsum dolor sit amet, consectetur...";
             use-markup: true;
             wrap: true;
-          }
-        }
-
-        Adw.ExpanderRow {
-          title: "Python - PyGObject - GTK";
-          subtitle: "Python - PyGObject - GTK";
-
-          [prefix]
-          Image {
-            icon-name: "accessories-text-editor-symbolic";
-          }
-
-          Gtk.Label {
-            label: "<big>Lorem ipsum</big>\n\nLorem ipsum dolor sit amet, consectetur...";
-            use-markup: true;
-            wrap: true;
-          }
-        }
-
-        Adw.ExpanderRow {
-          title: "Python - PyGObject - GTK";
-          subtitle: "Python - PyGObject - GTK";
-
-          [prefix]
-          Image {
-            icon-name: "accessories-text-editor-symbolic";
-          }
-
-          Gtk.Label {
-            label: "<big>Lorem ipsum</big>\n\nLorem ipsum dolor sit amet, consectetur...";
-            use-markup: true;
-            wrap: true;
+            halign: start;
+            margin-top: 12;
+            margin-bottom: 12;
+            margin-start: 12;
+            margin-end: 12;
           }
         }
 
@@ -86,6 +59,53 @@ template $ExampleWindow: Adw.ApplicationWindow {
             label: "<big>Lorem ipsum</big>\n\nLorem ipsum dolor sit amet, consectetur...";
             use-markup: true;
             wrap: true;
+            halign: start;
+            margin-top: 12;
+            margin-bottom: 12;
+            margin-start: 12;
+            margin-end: 12;
+          }
+        }
+
+        Adw.ExpanderRow {
+          title: "Python - PyGObject - GTK";
+          subtitle: "Python - PyGObject - GTK";
+
+          [prefix]
+          Gtk.Image {
+            icon-name: "accessories-text-editor-symbolic";
+          }
+
+          Gtk.Label {
+            label: "<big>Lorem ipsum</big>\n\nLorem ipsum dolor sit amet, consectetur...";
+            use-markup: true;
+            wrap: true;
+            halign: start;
+            margin-top: 12;
+            margin-bottom: 12;
+            margin-start: 12;
+            margin-end: 12;
+          }
+        }
+
+        Adw.ExpanderRow {
+          title: "Python - PyGObject - GTK";
+          subtitle: "Python - PyGObject - GTK";
+
+          [prefix]
+          Gtk.Image {
+            icon-name: "accessories-text-editor-symbolic";
+          }
+
+          Gtk.Label {
+            label: "<big>Lorem ipsum</big>\n\nLorem ipsum dolor sit amet, consectetur...";
+            use-markup: true;
+            wrap: true;
+            halign: start;
+            margin-top: 12;
+            margin-bottom: 12;
+            margin-start: 12;
+            margin-end: 12;
           }
         }
       }

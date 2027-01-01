@@ -19,7 +19,7 @@ template $ExampleWindow: Adw.ApplicationWindow {
       tag: "sidebar";
       title: _("Sidebar");
 
-      Adw.ToolbarView {
+      child: Adw.ToolbarView {
         [top]
         Adw.HeaderBar {}
 
@@ -38,20 +38,20 @@ template $ExampleWindow: Adw.ApplicationWindow {
             }
           }
         };
-      }
+      };
     };
 
     content: Adw.NavigationPage {
       tag: "content";
       title: _("Content");
 
-      Adw.ToolbarView {
+      child: Adw.ToolbarView {
         [top]
         Adw.HeaderBar {}
 
         // Content added by Python code: Page01().
         // content:  {};
-      }
+      };
     };
   };
 }

@@ -20,7 +20,7 @@ template $ExampleWindow: Adw.ApplicationWindow {
 
       Adw.SplitButton {
         halign: center;
-        popover: popover_menu;
+        menu-model: adw_split_button_menu;
         clicked => $on_split_button_clicked();
 
         child: Adw.ButtonContent {
@@ -31,10 +31,6 @@ template $ExampleWindow: Adw.ApplicationWindow {
       }
     };
   };
-}
-
-PopoverMenu popover_menu {
-  menu-model: adw_split_button_menu;
 }
 
 menu adw_split_button_menu {

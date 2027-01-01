@@ -10,41 +10,40 @@ template $ExampleWindow: Adw.ApplicationWindow {
     [top]
     Adw.HeaderBar header_bar {}
 
-    content: Gtk.Box {
-      orientation: vertical;
-      spacing: 12;
-      margin-top: 12;
-      margin-end: 12;
-      margin-bottom: 12;
-      margin-start: 12;
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        title: "Python - PyGObject - GTK";
+        description: "AdwPreferencesGroup";
+        header-suffix: header_suffix;
 
-      Adw.PreferencesPage {
-        Adw.PreferencesGroup {
+        Adw.ActionRow {
           title: "Python - PyGObject - GTK";
-          description: "AdwPreferencesGroup";
-          header-suffix: header_suffix;
+          subtitle: "Python - PyGObject - GTK";
 
-          Adw.ActionRow {
+          [prefix]
+          Gtk.Image {
             icon-name: "edit-find-symbolic";
-            title: "Python - PyGObject - GTK";
-            subtitle: "Python - PyGObject - GTK";
-
-            Switch {
-              valign: center;
-              notify::active => $on_switch_toggled();
-            }
           }
 
-          Adw.ActionRow {
-            icon-name: "edit-find-symbolic";
-            title: "Python - PyGObject - GTK";
-            subtitle: "Python - PyGObject - GTK";
-            activatable-widget: switch;
+          Gtk.Switch {
+            valign: center;
+            notify::active => $on_switch_toggled();
+          }
+        }
 
-            Switch switch {
-              valign: center;
-              notify::active => $on_switch_toggled();
-            }
+        Adw.ActionRow {
+          title: "Python - PyGObject - GTK";
+          subtitle: "Python - PyGObject - GTK";
+          activatable-widget: switch;
+
+          [prefix]
+          Gtk.Image {
+            icon-name: "edit-find-symbolic";
+          }
+
+          Gtk.Switch switch {
+            valign: center;
+            notify::active => $on_switch_toggled();
           }
         }
       }
@@ -52,7 +51,7 @@ template $ExampleWindow: Adw.ApplicationWindow {
   };
 }
 
-Button header_suffix {
+Gtk.Button header_suffix {
   icon-name: "list-add-symbolic";
   clicked => $on_button_clicked();
 

@@ -10,19 +10,10 @@ template $ExampleWindow: Adw.ApplicationWindow {
     [top]
     Adw.HeaderBar header_bar {}
 
-    content: Box {
-      orientation: vertical;
-      spacing: 12;
-      margin-top: 12;
-      margin-end: 12;
-      margin-bottom: 12;
-      margin-start: 12;
-
-      Adw.StatusPage {
-        description: "Status page description.";
-        icon-name: "face-smile-big-symbolic";
-        title: "Status page title.";
-      }
+    content: Adw.StatusPage {
+      description: "Status page description.";
+      icon-name: "face-smile-big-symbolic";
+      title: "Status page title.";
     };
   };
 }

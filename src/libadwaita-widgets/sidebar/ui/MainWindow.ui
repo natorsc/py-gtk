@@ -10,14 +10,58 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
     <property name="title">Python - PyGObject - GTK</property>
     <property name="default-width">683</property>
     <property name="default-height">384</property>
+    <child>
+      <object class="AdwBreakpoint">
+        <condition>max-width: 600sp</condition>
+        <setter object="adw_navigation_split_view" property="collapsed">true</setter>
+      </object>
+    </child>
     <property name="content">
-      <object class="AdwToolbarView">
-        <child type="top">
-          <object class="AdwHeaderBar" id="header_bar"></object>
-        </child>
+      <object class="AdwNavigationSplitView" id="adw_navigation_split_view">
+        <property name="sidebar">
+          <object class="AdwNavigationPage">
+            <property name="tag">sidebar</property>
+            <property name="title" translatable="yes">Sidebar</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar"></object>
+                </child>
+                <property name="content">
+                  <object class="AdwSidebar">
+                    <signal name="activated" handler="on_sidebar_activated_cb"/>
+                    <child>
+                      <object class="AdwSidebarSection">
+                        <property name="title">Section 01</property>
+                        <child>
+                          <object class="AdwSidebarItem">
+                            <property name="title">Item 01</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwSidebarItem">
+                            <property name="title">Item 02</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </property>
+          </object>
+        </property>
         <property name="content">
-          <object class="AdwStatusPage">
-            <property name="title">Hello World!</property>
+          <object class="AdwNavigationPage">
+            <property name="tag">content</property>
+            <property name="title" translatable="yes">Content</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar"></object>
+                </child>
+              </object>
+            </property>
           </object>
         </property>
       </object>
