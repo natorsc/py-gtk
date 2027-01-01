@@ -51,10 +51,10 @@ class ExampleApplication(Adw.Application):
         win.present()
 
     def do_startup(self):
-        super().do_startup()
+        Adw.Application.do_startup(self)
 
     def do_shutdown(self):
-        super().do_shutdown()
+        Adw.Application.do_shutdown(self)
 
     def exit_app(self, action, param):
         self.quit()
