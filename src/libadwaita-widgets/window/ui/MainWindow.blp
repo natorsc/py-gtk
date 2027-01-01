@@ -1,0 +1,19 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ExampleWindow: Adw.Window {
+  title: "Python - PyGObject - GTK";
+  default-width: 683;
+  default-height: 384;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar header_bar {}
+
+    content: Adw.StatusPage {
+      icon-name: "window-new-symbolic";
+      title: "Adw.Window";
+      description: "A freeform window.";
+    };
+  };
+}

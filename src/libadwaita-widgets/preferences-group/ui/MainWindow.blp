@@ -1,0 +1,46 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ExampleWindow: Adw.ApplicationWindow {
+  title: "Python - PyGObject - GTK";
+  default-width: 683;
+  default-height: 384;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar header_bar {}
+
+    content: Adw.Clamp {
+      margin-top: 12;
+      margin-end: 12;
+      margin-bottom: 12;
+      margin-start: 12;
+
+      child: Adw.PreferencesGroup {
+        title: "Adw.PreferencesGroup";
+        description: "A group of preference rows.";
+        header-suffix: header_suffix;
+
+        Adw.ActionRow {
+          title: "Item 01";
+          subtitle: "First preference row";
+        }
+
+        Adw.ActionRow {
+          title: "Item 02";
+          subtitle: "Second preference row";
+        }
+      };
+    };
+  };
+}
+
+Gtk.Button header_suffix {
+  icon-name: "list-add-symbolic";
+  tooltip-text: "Add";
+  clicked => $on_button_clicked();
+
+  styles [
+    "flat",
+  ]
+}

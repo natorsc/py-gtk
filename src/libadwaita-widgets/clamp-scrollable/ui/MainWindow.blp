@@ -1,0 +1,63 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ExampleWindow: Adw.ApplicationWindow {
+  title: "Python - PyGObject - GTK";
+  default-width: 683;
+  default-height: 384;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar header_bar {}
+
+    content: Gtk.ScrolledWindow {
+      child: Adw.ClampScrollable {
+        maximum-size: 500;
+
+        child: Gtk.ListBox {
+          selection-mode: none;
+          margin-top: 12;
+          margin-end: 12;
+          margin-bottom: 12;
+          margin-start: 12;
+
+          styles [
+            "boxed-list",
+          ]
+
+          Adw.ActionRow {
+            title: "Item 01";
+          }
+
+          Adw.ActionRow {
+            title: "Item 02";
+          }
+
+          Adw.ActionRow {
+            title: "Item 03";
+          }
+
+          Adw.ActionRow {
+            title: "Item 04";
+          }
+
+          Adw.ActionRow {
+            title: "Item 05";
+          }
+
+          Adw.ActionRow {
+            title: "Item 06";
+          }
+
+          Adw.ActionRow {
+            title: "Item 07";
+          }
+
+          Adw.ActionRow {
+            title: "Item 08";
+          }
+        };
+      };
+    };
+  };
+}

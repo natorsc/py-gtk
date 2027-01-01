@@ -1,0 +1,67 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ExampleWindow: Adw.ApplicationWindow {
+  title: "Python - PyGObject - GTK";
+  default-width: 683;
+  default-height: 384;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar header_bar {}
+
+    content: Adw.Clamp {
+      margin-top: 12;
+      margin-end: 12;
+      margin-bottom: 12;
+      margin-start: 12;
+
+      child: Gtk.ListBox {
+        selection-mode: none;
+        valign: start;
+
+        styles [
+          "boxed-list",
+        ]
+
+        Adw.PreferencesRow {
+          title: "Adw.PreferencesRow 01";
+
+          child: Gtk.Box {
+            orientation: horizontal;
+            spacing: 12;
+            margin-top: 12;
+            margin-end: 12;
+            margin-bottom: 12;
+            margin-start: 12;
+
+            Gtk.Label {
+              label: "Custom PreferencesRow 01";
+              hexpand: true;
+              halign: start;
+            }
+          };
+        }
+
+        Adw.PreferencesRow {
+          title: "Adw.PreferencesRow 02";
+
+          child: Gtk.Box {
+            orientation: horizontal;
+            spacing: 12;
+            margin-top: 12;
+            margin-end: 12;
+            margin-bottom: 12;
+            margin-start: 12;
+
+            Gtk.Label {
+              label: "Custom PreferencesRow 02";
+              hexpand: true;
+              halign: start;
+            }
+          };
+        }
+      };
+    };
+  };
+}

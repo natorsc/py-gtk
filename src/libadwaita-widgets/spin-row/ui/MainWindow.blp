@@ -1,0 +1,36 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ExampleWindow: Adw.ApplicationWindow {
+  title: "Python - PyGObject - GTK";
+  default-width: 683;
+  default-height: 384;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar header_bar {}
+
+    content: Adw.Clamp {
+      margin-top: 12;
+      margin-end: 12;
+      margin-bottom: 12;
+      margin-start: 12;
+
+      child: Adw.PreferencesGroup {
+        Adw.SpinRow {
+          title: "Adw.SpinRow";
+          subtitle: "An Adw.ActionRow with an embedded spin button.";
+          notify::value => $on_spin_row_value_changed();
+
+          adjustment: Gtk.Adjustment {
+            lower: 0;
+            upper: 100;
+            step-increment: 1;
+            page-increment: 10;
+            value: 50;
+          };
+        }
+      };
+    };
+  };
+}

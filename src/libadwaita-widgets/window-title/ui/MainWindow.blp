@@ -1,0 +1,24 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ExampleWindow: Adw.ApplicationWindow {
+  title: "Python - PyGObject - GTK";
+  default-width: 683;
+  default-height: 384;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar header_bar {
+      title-widget: Adw.WindowTitle {
+        title: "Adw.WindowTitle";
+        subtitle: "Subtitle text";
+      };
+    }
+
+    content: Adw.StatusPage {
+      icon-name: "text-x-generic-symbolic";
+      title: "Adw.WindowTitle";
+      description: "A helper widget for setting a window's title and subtitle.";
+    };
+  };
+}

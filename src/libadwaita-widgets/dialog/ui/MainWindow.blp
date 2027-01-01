@@ -1,0 +1,47 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ExampleWindow: Adw.ApplicationWindow {
+  title: "Python - PyGObject - GTK";
+  default-width: 683;
+  default-height: 384;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar header_bar {}
+
+    content: Gtk.Box {
+      orientation: vertical;
+      spacing: 12;
+      margin-top: 12;
+      margin-end: 12;
+      margin-bottom: 12;
+      margin-start: 12;
+
+      Gtk.Button {
+        label: "Open Dialog";
+        vexpand: true;
+        valign: center;
+        halign: center;
+        clicked => $on_button_clicked();
+      }
+    };
+  };
+}
+
+Adw.Dialog adw_dialog {
+  title: "Adw.Dialog";
+  content-width: 400;
+  content-height: 250;
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: Adw.StatusPage {
+      icon-name: "dialog-information-symbolic";
+      title: "Adw.Dialog";
+      description: "An adaptive dialog container.";
+    };
+  };
+}

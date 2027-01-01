@@ -1,0 +1,72 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ExampleWindow: Adw.ApplicationWindow {
+  title: "Python - PyGObject - GTK";
+  default-width: 683;
+  default-height: 384;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar header_bar {}
+
+    content: Adw.WrapBox {
+      child-spacing: 6;
+      line-spacing: 6;
+      halign: center;
+      valign: center;
+      margin-top: 12;
+      margin-end: 12;
+      margin-bottom: 12;
+      margin-start: 12;
+
+      Gtk.Button {
+        label: "Tag 01";
+
+        styles [
+          "pill",
+        ]
+      }
+
+      Gtk.Button {
+        label: "Tag 02";
+
+        styles [
+          "pill",
+        ]
+      }
+
+      Gtk.Button {
+        label: "Tag 03";
+
+        styles [
+          "pill",
+        ]
+      }
+
+      Gtk.Button {
+        label: "Tag 04";
+
+        styles [
+          "pill",
+        ]
+      }
+
+      Gtk.Button {
+        label: "Tag 05";
+
+        styles [
+          "pill",
+        ]
+      }
+
+      Gtk.Button {
+        label: "Tag 06";
+
+        styles [
+          "pill",
+        ]
+      }
+    };
+  };
+}

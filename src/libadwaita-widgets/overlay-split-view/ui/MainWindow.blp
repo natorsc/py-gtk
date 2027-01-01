@@ -1,0 +1,72 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ExampleWindow: Adw.ApplicationWindow {
+  title: "Python - PyGObject - GTK";
+  default-width: 683;
+  default-height: 384;
+
+  Adw.Breakpoint {
+    condition ("max-width: 550sp")
+
+    setters {
+      split_view.collapsed: true;
+    }
+  }
+
+  content: Adw.OverlaySplitView split_view {
+    sidebar: Adw.ToolbarView {
+      [top]
+      Adw.HeaderBar {
+        show-title: false;
+      }
+
+      content: Gtk.ListBox {
+        selection-mode: single;
+
+        styles [
+          "navigation-sidebar",
+        ]
+
+        Gtk.ListBoxRow {
+          Gtk.Label {
+            label: "Item 01";
+            halign: start;
+          }
+        }
+
+        Gtk.ListBoxRow {
+          Gtk.Label {
+            label: "Item 02";
+            halign: start;
+          }
+        }
+
+        Gtk.ListBoxRow {
+          Gtk.Label {
+            label: "Item 03";
+            halign: start;
+          }
+        }
+      };
+    };
+
+    content: Adw.ToolbarView {
+      [top]
+      Adw.HeaderBar {
+        [start]
+        Gtk.ToggleButton {
+          icon-name: "sidebar-show-symbolic";
+          tooltip-text: "Toggle Sidebar";
+          active: bind split_view.show-sidebar bidirectional;
+        }
+      }
+
+      content: Adw.StatusPage {
+        icon-name: "sidebar-show-symbolic";
+        title: "Adw.OverlaySplitView";
+        description: "Sidebar and content side by side or as an overlay.";
+      };
+    };
+  };
+}

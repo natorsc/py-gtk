@@ -1,0 +1,54 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ExampleWindow: Adw.ApplicationWindow {
+  title: "Python - PyGObject - GTK";
+  default-width: 683;
+  default-height: 384;
+
+  content: Adw.NavigationView {
+    Adw.NavigationPage {
+      title: "Page 01";
+      tag: "page-01";
+
+      child: Adw.ToolbarView {
+        [top]
+        Adw.HeaderBar {}
+
+        content: Adw.StatusPage {
+          icon-name: "go-next-symbolic";
+          title: "Adw.NavigationPage";
+          description: "A page within Adw.NavigationView.";
+
+          child: Gtk.Button {
+            label: "Go to Page 02";
+            halign: center;
+            action-name: "navigation.push";
+            action-target: "'page-02'";
+
+            styles [
+              "pill",
+              "suggested-action",
+            ]
+          };
+        };
+      };
+    }
+
+    Adw.NavigationPage {
+      title: "Page 02";
+      tag: "page-02";
+
+      child: Adw.ToolbarView {
+        [top]
+        Adw.HeaderBar {}
+
+        content: Adw.StatusPage {
+          icon-name: "go-previous-symbolic";
+          title: "Page 02";
+          description: "Use the back button in the header bar.";
+        };
+      };
+    }
+  };
+}

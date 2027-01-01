@@ -1,0 +1,33 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ExampleWindow: Adw.ApplicationWindow {
+  title: "Python - PyGObject - GTK";
+  default-width: 683;
+  default-height: 384;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar header_bar {}
+
+    content: Adw.BreakpointBin {
+      width-request: 200;
+      height-request: 200;
+
+      child: Adw.StatusPage status_page {
+        icon-name: "view-fullscreen-symbolic";
+        title: "Wide Layout";
+        description: "Resize the window below 500sp to trigger the breakpoint.";
+      };
+
+      Adw.Breakpoint {
+        condition ("max-width: 500sp")
+
+        setters {
+          status_page.icon-name: "view-restore-symbolic";
+          status_page.title: "Narrow Layout";
+        }
+      }
+    };
+  };
+}

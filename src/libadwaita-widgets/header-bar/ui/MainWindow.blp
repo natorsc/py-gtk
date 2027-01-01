@@ -1,0 +1,41 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ExampleWindow: Adw.ApplicationWindow {
+  title: "Python - PyGObject - GTK";
+  default-width: 683;
+  default-height: 384;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar header_bar {
+      [start]
+      Gtk.Button {
+        icon-name: "document-new-symbolic";
+        tooltip-text: "New";
+        clicked => $on_new_clicked();
+      }
+
+      [end]
+      Gtk.MenuButton {
+        icon-name: "open-menu-symbolic";
+        menu-model: primary_menu;
+      }
+    }
+
+    content: Adw.StatusPage {
+      icon-name: "window-new-symbolic";
+      title: "Adw.HeaderBar";
+      description: "A title bar widget.";
+    };
+  };
+}
+
+menu primary_menu {
+  section {
+    item {
+      label: _("Quit");
+      action: "app.quit";
+    }
+  }
+}

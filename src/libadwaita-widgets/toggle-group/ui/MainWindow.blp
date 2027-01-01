@@ -1,0 +1,46 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ExampleWindow: Adw.ApplicationWindow {
+  title: "Python - PyGObject - GTK";
+  default-width: 683;
+  default-height: 384;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar header_bar {}
+
+    content: Gtk.Box {
+      orientation: vertical;
+      spacing: 12;
+      halign: center;
+      valign: center;
+      margin-top: 12;
+      margin-end: 12;
+      margin-bottom: 12;
+      margin-start: 12;
+
+      Adw.ToggleGroup {
+        notify::active-name => $on_active_name_changed();
+
+        Adw.Toggle {
+          name: "list";
+          label: "List";
+          icon-name: "view-list-symbolic";
+        }
+
+        Adw.Toggle {
+          name: "grid";
+          label: "Grid";
+          icon-name: "view-grid-symbolic";
+        }
+
+        Adw.Toggle {
+          name: "kanban";
+          label: "Board";
+          icon-name: "view-columns-symbolic";
+        }
+      }
+    };
+  };
+}

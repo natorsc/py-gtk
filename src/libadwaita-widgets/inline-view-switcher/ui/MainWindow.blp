@@ -1,0 +1,52 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ExampleWindow: Adw.ApplicationWindow {
+  title: "Python - PyGObject - GTK";
+  default-width: 683;
+  default-height: 384;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar header_bar {}
+
+    content: Gtk.Box {
+      orientation: vertical;
+      spacing: 12;
+      margin-top: 12;
+      margin-end: 12;
+      margin-bottom: 12;
+      margin-start: 12;
+
+      Adw.InlineViewSwitcher {
+        stack: stack;
+        display-mode: both;
+        halign: center;
+      }
+
+      Adw.ViewStack stack {
+        vexpand: true;
+
+        Adw.ViewStackPage {
+          name: "page1";
+          title: "Page 01";
+          icon-name: "user-desktop-symbolic";
+
+          child: Adw.StatusPage {
+            title: "Page 01";
+          };
+        }
+
+        Adw.ViewStackPage {
+          name: "page2";
+          title: "Page 02";
+          icon-name: "user-home-symbolic";
+
+          child: Adw.StatusPage {
+            title: "Page 02";
+          };
+        }
+      }
+    };
+  };
+}

@@ -1,0 +1,30 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ExampleWindow: Adw.ApplicationWindow {
+  title: "Python - PyGObject - GTK";
+  default-width: 683;
+  default-height: 384;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar header_bar {
+      [start]
+      Gtk.Button {
+        icon-name: "tab-new-symbolic";
+        tooltip-text: "New Tab";
+        clicked => $on_new_tab_clicked();
+      }
+    }
+
+    [top]
+    Adw.TabBar {
+      view: tab_view;
+    }
+
+    content: Adw.TabView tab_view {
+      page-attached => $on_page_attached();
+      page-detached => $on_page_detached();
+    };
+  };
+}
