@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url>
+        <loc>https://natorsc.github.io/py-gtk/</loc>
+      </url>
+      <url>
+        <loc>https://natorsc.github.io/py-gtk/install-blueprint-markup-language.en/</loc>
+      </url>
+      <url>
+        <loc>https://natorsc.github.io/py-gtk/install-gtk-chromeos.en/</loc>
+      </url>
+      <url>
+        <loc>https://natorsc.github.io/py-gtk/install-gtk-linux.en/</loc>
+      </url>
+      <url>
+        <loc>https://natorsc.github.io/py-gtk/install-gtk-macos.en/</loc>
+      </url>
+      <url>
+        <loc>https://natorsc.github.io/py-gtk/install-gtk-windows-wsl2.en/</loc>
+      </url>
+      <url>
+        <loc>https://natorsc.github.io/py-gtk/install-gtk-windows.en/</loc>
+      </url>
+      <url>
+        <loc>https://natorsc.github.io/py-gtk/package-gtk-appimage.en/</loc>
+      </url>
+      <url>
+        <loc>https://natorsc.github.io/py-gtk/package-gtk-windows-exe.en/</loc>
+      </url>
+      <url>
+        <loc>https://natorsc.github.io/py-gtk/setup-blueprint-gnome-builder.en/</loc>
+      </url>
+</urlset>
