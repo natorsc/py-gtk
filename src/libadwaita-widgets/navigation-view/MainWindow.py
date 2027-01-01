@@ -77,7 +77,6 @@ class ExampleWindow(Adw.ApplicationWindow):
         self.set_title(title="Python - PyGObject - GTK")
 
         self.set_default_size(width=683, height=384)
-        self.set_size_request(width=683, height=384)
 
         adw_navigation_view = Adw.NavigationView.new()
         adw_navigation_view.add(

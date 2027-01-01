@@ -16,7 +16,6 @@ class ExampleWindow(Adw.ApplicationWindow):
         super().__init__(**kwargs)
         self.set_title(title="Python - PyGObject - GTK")
         self.set_default_size(width=683, height=384)
-        self.set_size_request(width=683, height=384)
 
         adw_toolbar_view = Adw.ToolbarView.new()
         self.set_content(adw_toolbar_view)
@@ -73,10 +72,8 @@ class ExampleWindow(Adw.ApplicationWindow):
             detailed_action="app.split-button-menu-item-activate",
         )
 
-        popover_menu = Gtk.PopoverMenu.new_from_model(gio_menu)
-
         split_button = Adw.SplitButton.new()
-        split_button.set_popover(popover=popover_menu)
+        split_button.set_menu_model(menu_model=gio_menu)
         split_button.set_halign(align=Gtk.Align.CENTER)
         split_button.connect("clicked", self.on_split_button_clicked)
         vbox.prepend(child=split_button)

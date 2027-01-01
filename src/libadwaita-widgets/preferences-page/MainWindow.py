@@ -18,7 +18,6 @@ class ExampleWindow(Adw.ApplicationWindow):
         self.set_title(title="Python - PyGObject - GTK")
 
         self.set_default_size(width=683, height=384)
-        self.set_size_request(width=683, height=384)
 
         adw_toolbar_view = Adw.ToolbarView.new()
         self.set_content(content=adw_toolbar_view)
@@ -26,18 +25,10 @@ class ExampleWindow(Adw.ApplicationWindow):
         adw_header_bar = Adw.HeaderBar.new()
         adw_toolbar_view.add_top_bar(widget=adw_header_bar)
 
-        vbox = Gtk.Box.new(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        vbox.set_margin_top(margin=12)
-        vbox.set_margin_end(margin=12)
-        vbox.set_margin_bottom(margin=12)
-        vbox.set_margin_start(margin=12)
-        adw_toolbar_view.set_content(content=vbox)
-
         adw_preferences_page = Adw.PreferencesPage.new()
-        vbox.append(child=adw_preferences_page)
+        adw_toolbar_view.set_content(content=adw_preferences_page)
 
-        button_flat = Gtk.Button.new_with_label(label="Suffix")
-        button_flat.set_icon_name(icon_name="list-add-symbolic")
+        button_flat = Gtk.Button.new_from_icon_name(icon_name="list-add-symbolic")
         button_flat.add_css_class(css_class="flat")
         button_flat.connect("clicked", self.on_button_clicked)
 

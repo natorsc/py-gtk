@@ -16,7 +16,6 @@ class ExampleWindow(Adw.ApplicationWindow):
         super().__init__(**kwargs)
         self.set_title(title="Python - PyGObject - GTK")
         self.set_default_size(width=683, height=384)
-        # self.set_size_request(width=683, height=384)
 
         # Adw.MultiLayoutView.
         adw_multi_layout_view = Adw.MultiLayoutView.new()
@@ -92,7 +91,7 @@ class ExampleWindow(Adw.ApplicationWindow):
             type=Adw.BreakpointConditionLengthType.MAX_WIDTH,
             value=600,
             # PT, PX, SP.
-            unit=Adw.LengthUnit.PX,
+            unit=Adw.LengthUnit.SP,
         )
         break_point = Adw.Breakpoint.new(condition=breakpoint_condition)
         break_point.add_setter(

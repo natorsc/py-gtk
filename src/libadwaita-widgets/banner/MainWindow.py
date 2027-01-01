@@ -16,7 +16,6 @@ class ExampleWindow(Adw.ApplicationWindow):
         super().__init__(**kwargs)
         self.set_title(title="Python - PyGObject - GTK")
         self.set_default_size(width=683, height=384)
-        self.set_size_request(width=683, height=384)
 
         adw_toolbar_view = Adw.ToolbarView.new()
         self.set_content(adw_toolbar_view)
@@ -24,21 +23,17 @@ class ExampleWindow(Adw.ApplicationWindow):
         adw_header_bar = Adw.HeaderBar.new()
         adw_toolbar_view.add_top_bar(widget=adw_header_bar)
 
+        self.banner = Adw.Banner.new(title="Banner title.")
+        self.banner.set_button_label("Close")
+        self.banner.connect("button-clicked", self.on_button_banner_clicked)
+        adw_toolbar_view.add_top_bar(widget=self.banner)
+
         vbox = Gtk.Box.new(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         vbox.set_margin_top(margin=12)
         vbox.set_margin_end(margin=12)
         vbox.set_margin_bottom(margin=12)
         vbox.set_margin_start(margin=12)
         adw_toolbar_view.set_content(content=vbox)
-
-        overlay = Gtk.Overlay.new()
-        vbox.append(child=overlay)
-
-        self.banner = Adw.Banner.new(title="Banner title.")
-        self.banner.set_button_label("Close")
-        self.banner.set_valign(align=Gtk.Align.START)
-        self.banner.connect("button-clicked", self.on_button_banner_clicked)
-        overlay.add_overlay(widget=self.banner)
 
         button = Gtk.Button.new_with_label(label="Open Banner")
         button.set_vexpand(expand=True)

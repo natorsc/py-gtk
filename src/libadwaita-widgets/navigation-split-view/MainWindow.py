@@ -123,7 +123,6 @@ class ExampleWindow(Adw.ApplicationWindow):
         super().__init__(**kwargs)
         self.set_title(title="Python - PyGObject - GTK")
         self.set_default_size(width=683, height=384)
-        self.set_size_request(width=600, height=300)
 
         adw_navigation_split_view = Adw.NavigationSplitView.new()
         adw_navigation_split_view.set_sidebar(
@@ -135,7 +134,7 @@ class ExampleWindow(Adw.ApplicationWindow):
         breakpoint_condition = Adw.BreakpointCondition.new_length(
             type=Adw.BreakpointConditionLengthType.MAX_WIDTH,
             value=680,
-            unit=Adw.LengthUnit.PX,
+            unit=Adw.LengthUnit.SP,
         )
         break_point = Adw.Breakpoint.new(condition=breakpoint_condition)
         break_point.add_setters(

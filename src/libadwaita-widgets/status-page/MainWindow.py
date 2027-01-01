@@ -16,7 +16,6 @@ class ExampleWindow(Adw.ApplicationWindow):
         super().__init__(**kwargs)
         self.set_title(title="Python - PyGObject - GTK")
         self.set_default_size(width=683, height=384)
-        self.set_size_request(width=683, height=384)
 
         adw_toolbar_view = Adw.ToolbarView.new()
         self.set_content(adw_toolbar_view)
@@ -24,18 +23,11 @@ class ExampleWindow(Adw.ApplicationWindow):
         adw_header_bar = Adw.HeaderBar.new()
         adw_toolbar_view.add_top_bar(widget=adw_header_bar)
 
-        vbox = Gtk.Box.new(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        vbox.set_margin_top(margin=12)
-        vbox.set_margin_end(margin=12)
-        vbox.set_margin_bottom(margin=12)
-        vbox.set_margin_start(margin=12)
-        adw_toolbar_view.set_content(content=vbox)
-
         status_page = Adw.StatusPage.new()
         status_page.set_description(description="Status page description.")
         status_page.set_icon_name(icon_name="face-smile-big-symbolic")
         status_page.set_title(title="Status page title.")
-        vbox.append(child=status_page)
+        adw_toolbar_view.set_content(content=status_page)
 
 
 class ExampleApplication(Adw.Application):
